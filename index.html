@@ -1,0 +1,2773 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="navy" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Executive World Group (EWG) | One Group. Global Possibilities.</title>
+<meta name="description" content="The Executive World Group (EWG) brings together international travel ventures, customer experience operations, business support and creative services across the UK, USA, Canada and worldwide.">
+<link rel="canonical" href="https://theexecutiveworldgroup.com/">
+<meta name="theme-color" content="#101D32">
+<meta name="color-scheme" content="dark light">
+
+<!-- Open Graph / social -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Executive World Group">
+<meta property="og:title" content="The Executive World Group (EWG) | One Group. Global Possibilities.">
+<meta property="og:description" content="International travel ventures, customer experience operations, business support and creative services, brought together under one group.">
+<meta property="og:url" content="https://theexecutiveworldgroup.com/">
+<meta property="og:locale" content="en_US">
+<!-- Add og:image once a 1200×630 share image is hosted, e.g. https://theexecutiveworldgroup.com/og-image.jpg -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Executive World Group (EWG)">
+<meta name="twitter:description" content="One Group. Global Possibilities. Travel, customer operations, business support and creative services.">
+
+<!-- Favicon generated from the EWG monogram (JS re-tints it to the active theme) -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101D32'/%3E%3Cg fill='none' stroke='%23C8A96B'%3E%3Cpath d='M49.8 15.9A24 24 0 1 0 56 32H47' stroke-width='4.5'/%3E%3Cpath d='M22 21V44H42V21M32 44V30' stroke-width='5.5'/%3E%3C/g%3E%3C/svg%3E">
+
+<script>
+  /* Runs before paint: restore the saved theme (no flash), flag JS, and catch image errors early. */
+  (function () {
+    var d = document.documentElement;
+    d.classList.remove('no-js'); d.classList.add('js');
+    try {
+      var t = localStorage.getItem('ewg-theme');
+      if (t === 'navy' || t === 'emerald' || t === 'midnight') d.setAttribute('data-theme', t);
+    } catch (e) {}
+    document.addEventListener('error', function (e) {
+      var el = e.target;
+      if (el && el.tagName === 'IMG') { var m = el.closest('.media'); if (m) m.classList.add('is-fallback'); }
+    }, true);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "The Executive World Group",
+  "alternateName": "EWG",
+  "url": "https://theexecutiveworldgroup.com/",
+  "slogan": "One Group. Global Possibilities."
+}
+</script>
+
+<style>
+/* ==========================================================================
+   THE EXECUTIVE WORLD GROUP — Stylesheet
+   1. Theme tokens   2. Base   3. Type & primitives   4. Buttons
+   5. Header / section rail / theme switcher / mobile menu   6. Hero + globe
+   7. Sections (about → footer)   8. Dialogs   9. Responsive   10. Motion prefs
+   ========================================================================== */
+
+/* ---------- 1. THEME TOKENS ------------------------------------------------
+   Every color on the page resolves from these variables, so switching
+   data-theme on <html> restyles nav, surfaces, text, buttons, borders,
+   icons, form fields, the globe/map canvases and animation accents.      */
+:root {
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --max: 1440px;
+  --pad: clamp(20px, 5vw, 72px);
+  --gutter: clamp(16px, 2.2vw, 36px);
+  --topbar-h: 36px;
+  --nav-h: 76px;
+  --sheet-r: clamp(22px, 3vw, 40px);
+  --section-y: clamp(96px, 11vw, 176px);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --danger: #B3261E;
+  /* Section rail (desktop) + hero globe sizing */
+  --rail-w: 228px;
+  --rail-right: 24px;
+  --rail-gap: 40px;
+  --rail-inset: var(--pad);           /* right padding of page content; widened on desktop */
+  --globe: clamp(500px, 118vmin, 1180px);
+}
+
+/* Theme 01 — Executive Navy & Champagne (default) */
+:root,
+html[data-theme="navy"] {
+  --bg: #101D32;
+  --bg-2: #172840;
+  --bg-3: #20355A;
+  --accent: #C8A96B;
+  --accent-2: #E5D2A5;
+  --text: #F5F3EE;
+  --muted: #AAB5C3;
+  --light: #F5F3EE;
+  --light-2: #ECE7DC;
+  --ink: #182538;
+  --ink-muted: #4C586B;
+  --line: rgba(200, 169, 107, .25);
+  --accent-deep: #7E622A;   /* accent tuned for text/lines on light surfaces */
+  --on-accent: #101D32;
+}
+
+/* Theme 02 — Emerald & Platinum */
+html[data-theme="emerald"] {
+  --bg: #102D29;
+  --bg-2: #183C35;
+  --bg-3: #234B43;
+  --accent: #B8C8A6;
+  --accent-2: #D8E2CB;
+  --text: #F3F5EF;
+  --muted: #A9B9AD;
+  --light: #F3F5EF;
+  --light-2: #E4EADC;
+  --ink: #172D28;
+  --ink-muted: #4A5E56;
+  --line: rgba(184, 200, 166, .25);
+  --accent-deep: #46613D;
+  --on-accent: #102D29;
+}
+
+/* Theme 03 — Midnight & Electric Blue */
+html[data-theme="midnight"] {
+  --bg: #171923;
+  --bg-2: #222636;
+  --bg-3: #2D3247;
+  --accent: #5269C9;
+  --accent-2: #8295F0;
+  --text: #F4F5F8;
+  --muted: #A8ADBC;
+  --light: #F4F5F8;
+  --light-2: #E6E8F0;
+  --ink: #202333;
+  --ink-muted: #545A70;
+  --line: rgba(82, 105, 201, .3);
+  --accent-deep: #3A4FAE;
+  --on-accent: #FFFFFF;
+}
+
+:root { --line-ink: color-mix(in srgb, var(--ink) 14%, transparent); }
+
+@media (prefers-contrast: more) {
+  :root { --muted: var(--text); --ink-muted: var(--ink); }
+}
+
+/* ---------- 2. BASE -------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(1rem, .97rem + .15vw, 1.0625rem);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+body.menu-open { overflow: hidden; }
+img, svg, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.sheet :focus-visible { outline-color: var(--accent-deep); }
+[tabindex="-1"]:focus { outline: none; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 200; padding: 12px 18px; border-radius: 10px; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; transition: top .3s var(--ease-out); }
+.skip:focus { top: 12px; }
+
+/* Lenis (smooth wheel scrolling on pointer devices; native scroll otherwise) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Theme cross-fade (fallback when View Transitions are unavailable) */
+.theme-anim, .theme-anim *, .theme-anim *::before, .theme-anim *::after {
+  transition: background-color .6s var(--ease-out), color .6s var(--ease-out), border-color .6s var(--ease-out), fill .6s, stroke .6s !important;
+}
+/* Theme reveal (View Transitions API): new theme expands from the switcher */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: ewg-theme-reveal .9s var(--ease-io); }
+@keyframes ewg-theme-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 100%) var(--vt-y, 0)); }
+  to { clip-path: circle(150vmax at var(--vt-x, 100%) var(--vt-y, 0)); }
+}
+
+/* ---------- 3. TYPE & PRIMITIVES ------------------------------------------ */
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
+.display {
+  font-family: var(--font-display);
+  font-stretch: 112%;
+  font-weight: 560;
+  letter-spacing: -.028em;
+  line-height: 1;
+  margin: 0;
+  text-wrap: balance;
+}
+.h2 { font-size: clamp(2.15rem, 1.25rem + 3.1vw, 4.35rem); line-height: 1.02; }
+.h3 {
+  font-family: var(--font-display);
+  font-stretch: 106%;
+  font-weight: 600;
+  font-size: clamp(1.2rem, 1.02rem + .6vw, 1.55rem);
+  letter-spacing: -.012em;
+  line-height: 1.18;
+  margin: 0;
+}
+.lead { font-size: clamp(1.08rem, 1rem + .45vw, 1.34rem); line-height: 1.55; color: var(--muted); margin: 0; max-width: 34em; }
+.sheet .lead { color: var(--ink-muted); }
+.label {
+  display: inline-flex; align-items: center; gap: .8rem;
+  margin: 0 0 1.6rem;
+  font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--accent);
+}
+.label::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+.sheet .label { color: var(--accent-deep); }
+
+/* Split-text word masks (created by JS) */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.wi { display: inline-block; will-change: transform; }
+
+/* Section shells: every section after the hero is a rounded "sheet" that
+   slides over the previous one — the page's section-transition device. */
+.section {
+  position: relative;
+  padding-block: var(--section-y) calc(var(--section-y) + var(--sheet-r));
+  margin-top: calc(-1 * var(--sheet-r));
+  border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+  background: var(--bg);
+}
+.section--alt { background: var(--bg-2); }
+.sheet { background: var(--light); color: var(--ink); }
+
+.sec-head {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: 28px;
+  align-items: end;
+  margin-bottom: clamp(56px, 7vw, 112px);
+}
+.sec-head__title { grid-column: 1 / span 7; }
+.sec-head__aside { grid-column: 9 / -1; }
+
+/* Media frames with themed fallback (if a photo fails to load) */
+.media {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 47px, color-mix(in srgb, var(--accent) 14%, transparent) 47px 48px),
+    linear-gradient(140deg, var(--bg-3), var(--bg));
+}
+.media__zoom { position: absolute; inset: 0; transition: transform 1.4s var(--ease-out); }
+.media img { width: 100%; height: 100%; object-fit: cover; }
+.media__tint { position: absolute; inset: 0; z-index: 1; background: var(--bg); mix-blend-mode: color; opacity: .32; pointer-events: none; transition: opacity .8s var(--ease-out); }
+.media.is-fallback img { visibility: hidden; }
+.media.is-fallback::after {
+  content: attr(data-fallback); position: absolute; left: 20px; bottom: 18px; z-index: 2;
+  font-size: .8rem; font-weight: 600; color: var(--accent-2);
+}
+.media--parallax img { height: 116%; margin-top: -8%; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: .74rem; font-weight: 700; letter-spacing: .01em;
+  color: var(--muted);
+}
+.status { display: inline-flex; align-items: center; gap: 7px; }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.status--ongoing::before { background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
+.status--successful::before { border: 1.5px solid var(--accent); }
+.sheet .status--ongoing::before { background: var(--accent-deep); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-deep) 18%, transparent); }
+.sheet .status--successful::before { border-color: var(--accent-deep); }
+.sheet .tag { border-color: var(--line-ink); color: var(--ink-muted); }
+
+/* ---------- 4. BUTTONS ----------------------------------------------------- */
+.btn {
+  --btn-bg: transparent; --btn-fg: var(--text); --btn-bd: var(--line);
+  position: relative;
+  display: inline-flex; align-items: center; gap: 14px;
+  min-height: 54px; padding: 0 10px 0 26px;
+  border-radius: 999px; border: 1px solid var(--btn-bd);
+  background: var(--btn-bg); color: var(--btn-fg);
+  font-weight: 700; font-size: .95rem; letter-spacing: .005em;
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color .4s var(--ease-out), border-color .4s var(--ease-out), color .4s;
+}
+.btn--primary { --btn-bg: var(--accent); --btn-fg: var(--on-accent); --btn-bd: var(--accent); }
+.btn--primary:hover { --btn-bg: var(--accent-2); --btn-bd: var(--accent-2); }
+.btn--ghost:hover { --btn-bd: var(--accent); }
+.btn--plain { padding-right: 26px; }
+.sheet .btn--ghost { --btn-fg: var(--ink); --btn-bd: var(--line-ink); }
+.sheet .btn--ghost:hover { --btn-bd: var(--ink); }
+.sheet .btn--primary { --btn-bg: var(--ink); --btn-fg: var(--light); --btn-bd: var(--ink); }
+.sheet .btn--primary:hover { --btn-bg: var(--accent-deep); --btn-bd: var(--accent-deep); }
+.btn__label { position: relative; display: inline-block; overflow: hidden; line-height: 1.3; }
+.btn__label > span { display: block; transition: transform .55s var(--ease-out); }
+.btn__label > span + span { position: absolute; inset: 0; transform: translateY(110%); }
+.btn:hover .btn__label > span:first-child { transform: translateY(-110%); }
+.btn:hover .btn__label > span + span { transform: translateY(0); }
+.btn__icon {
+  width: 36px; height: 36px; border-radius: 50%; flex: none;
+  display: grid; place-items: center; overflow: hidden;
+  background: color-mix(in srgb, var(--btn-fg) 14%, transparent);
+}
+.btn__icon svg { width: 16px; height: 16px; transition: transform .55s var(--ease-out); }
+.btn:hover .btn__icon svg { transform: rotate(45deg); }
+.btn--sm { min-height: 44px; padding-left: 20px; padding-right: 6px; font-size: .88rem; gap: 10px; }
+.btn--sm .btn__icon { width: 32px; height: 32px; }
+.btn[aria-busy="true"] { opacity: .7; pointer-events: none; }
+
+/* ---------- 5. HEADER / NAV ------------------------------------------------ */
+.site-header { position: fixed; inset: 0 0 auto; z-index: 60; transition: transform .6s var(--ease-out); }
+.site-header.is-scrolled { transform: translateY(calc(-1 * var(--topbar-h))); }
+.topbar { height: var(--topbar-h); background: var(--bg-2); border-bottom: 1px solid var(--line); font-size: .8rem; color: var(--muted); }
+.topbar__inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.topbar__msg { margin: 0; min-width: 0; display: inline-flex; align-items: center; gap: 12px; padding-left: 4px; }
+.topbar__msg > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar__pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; animation: ewg-pulse 2.4s var(--ease-out) infinite; }
+@keyframes ewg-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.topbar__link { color: var(--accent-2); font-weight: 700; text-decoration: none; white-space: nowrap; }
+.topbar__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.nav { position: relative; height: var(--nav-h); border-bottom: 1px solid transparent; transition: background-color .5s var(--ease-out), border-color .5s; }
+.site-header.is-scrolled .nav {
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15);
+  border-bottom-color: var(--line);
+}
+.nav__inner { height: 100%; display: flex; align-items: center; gap: clamp(12px, 2vw, 32px); }
+.brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); flex: none; border-radius: 8px; }
+.brand .mark { width: 42px; height: 42px; color: var(--accent); flex: none; transition: transform .8s var(--ease-out); }
+.brand:hover .mark { transform: rotate(-12deg); }
+.brand__words {
+  display: grid; font-family: var(--font-display); font-stretch: 122%; font-weight: 620;
+  font-size: 11.5px; letter-spacing: .1em; line-height: 1.25; text-transform: uppercase;
+}
+.nav__actions { display: flex; align-items: center; gap: 10px; flex: none; margin-left: auto; }
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; pointer-events: none; }
+
+/* Premium checkbox, shared by the section rail and the mobile menu.
+   It ticks (animated stroke) when its section is current; earlier sections
+   keep a tinted "passed" state. Every colour is a theme token, so it
+   restyles with the theme switcher. */
+.cbox {
+  position: relative; flex: none;
+  width: 18px; height: 18px; border-radius: 6px;
+  display: grid; place-items: center;
+  border: 1.5px solid color-mix(in srgb, var(--text) 24%, var(--bg-2));
+  background: var(--bg-2);
+  color: var(--accent);
+  transition: background-color .45s var(--ease-out), border-color .45s var(--ease-out), box-shadow .6s var(--ease-out), color .3s, transform .6s cubic-bezier(.34, 1.56, .64, 1);
+}
+.cbox svg { width: 68%; height: 68%; overflow: visible; }
+.cbox path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .45s var(--ease-out), opacity .3s; }
+.cbox::after { content: ""; position: absolute; inset: -6px; border-radius: 11px; border: 1px solid var(--accent); opacity: 0; pointer-events: none; }
+.cbox::before { content: ""; position: absolute; inset: 0; margin: auto; width: 6px; height: 6px; border-radius: 2px; background: var(--accent); opacity: 0; transform: scale(.4); transition: opacity .4s, transform .5s var(--ease-out); }
+.is-passed .cbox { border-color: color-mix(in srgb, var(--accent) 60%, var(--bg-2)); background: color-mix(in srgb, var(--accent) 14%, var(--bg-2)); }
+.is-passed .cbox::before { opacity: .85; transform: none; }
+.is-active .cbox {
+  border-color: var(--accent); color: var(--on-accent);
+  background: linear-gradient(145deg, var(--accent-2), var(--accent) 72%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent), 0 6px 16px -4px color-mix(in srgb, var(--accent) 70%, transparent);
+  transform: scale(1.08);
+}
+.is-active .cbox path { stroke-dashoffset: 0; transition-delay: .12s; }
+.is-active .cbox::after { animation: ewg-cbox-ring .9s var(--ease-out); }
+@keyframes ewg-cbox-ring { from { opacity: .9; transform: scale(.55); } to { opacity: 0; transform: scale(1.45); } }
+
+/* Section rail: vertical page navigation fixed to the right edge on desktop
+   (shown from 1280px). A frosted panel in the theme colours keeps it readable
+   over both the dark sections and the light sheets. */
+.rail-wrap {
+  position: fixed; z-index: 58; top: var(--nav-h); bottom: 0; right: var(--rail-right);
+  display: none; align-items: center; padding-block: 20px;
+  pointer-events: none;
+}
+.rail {
+  position: relative; width: var(--rail-w); pointer-events: auto;
+  padding: 16px 10px 10px; border-radius: 24px;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--text) 6%, transparent), transparent 38%),
+    color-mix(in srgb, var(--bg) 90%, transparent);
+  border: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25); backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: 0 32px 70px -34px rgba(0, 0, 0, .65), inset 0 1px 0 color-mix(in srgb, var(--text) 9%, transparent);
+}
+.rail__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 2px 8px; padding: 0 10px 12px; border-bottom: 1px solid var(--line); }
+.rail__title { margin: 0; font-size: .66rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.rail__count { margin: 0; font-family: var(--font-display); font-size: .74rem; font-weight: 500; letter-spacing: .02em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rail__count b { color: var(--text); font-weight: 650; }
+.rail__body { position: relative; }
+.rail__glow {
+  position: absolute; left: 0; right: 0; top: 0; height: 40px; border-radius: 12px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 17%, transparent), color-mix(in srgb, var(--accent) 4%, transparent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent);
+  transition: transform .7s var(--ease-out), height .7s var(--ease-out), opacity .4s;
+}
+.rail__track { position: absolute; left: 21px; top: 0; width: 1px; height: 0; background: color-mix(in srgb, var(--text) 14%, transparent); pointer-events: none; }
+.rail__fill { position: absolute; left: -.5px; top: 0; width: 2px; height: 100%; border-radius: 2px; background: linear-gradient(180deg, var(--accent-2), var(--accent)); transform-origin: 50% 0; transform: scaleY(0); transition: transform .3s var(--ease-out); }
+.rail__dot { position: absolute; left: -3px; top: -3.5px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 14px 2px color-mix(in srgb, var(--accent) 55%, transparent); transition: transform .3s var(--ease-out); }
+.rail__list { list-style: none; margin: 0; padding: 0; }
+.rail__link {
+  position: relative; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 11px;
+  padding: 10px 12px; border-radius: 12px;
+  color: var(--muted); font-size: .84rem; font-weight: 600; line-height: 1.25; text-decoration: none;
+  transition: color .4s var(--ease-out);
+}
+.rail__text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: transform .5s var(--ease-out); }
+.rail__num { font-family: var(--font-display); font-size: .66rem; font-weight: 600; color: var(--muted); opacity: .5; font-variant-numeric: tabular-nums; transition: color .4s, opacity .4s; }
+.rail__link:hover, .rail__item.is-active .rail__link { color: var(--text); }
+.rail__link:hover .rail__text { transform: translateX(3px); }
+.rail__item:not(.is-active) .rail__link:hover .cbox { border-color: var(--accent); }
+.rail__item:not(.is-active) .rail__link:hover .cbox path { stroke-dashoffset: 0; opacity: .55; }
+.rail__item.is-passed .rail__num { opacity: .8; }
+.rail__item.is-active .rail__num { color: var(--accent); opacity: 1; }
+.rail__link:focus-visible { outline-offset: -2px; border-radius: 12px; }
+
+/* Theme switcher */
+.theme-switch { position: relative; }
+.theme-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  height: 44px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent; color: var(--text);
+  font-size: .85rem; font-weight: 600; cursor: pointer;
+  transition: border-color .3s, background-color .3s;
+}
+.theme-btn:hover, .theme-switch.is-open .theme-btn { border-color: var(--accent); background: color-mix(in srgb, var(--bg-3) 50%, transparent); }
+.theme-btn > svg { width: 18px; height: 18px; color: var(--accent); }
+.theme-btn__text { display: none; }
+.swatches { display: inline-flex; padding-left: 4px; }
+.swatches i { width: 12px; height: 12px; margin-left: -4px; border-radius: 50%; border: 1.5px solid var(--bg); display: block; }
+.theme-panel {
+  position: absolute; right: 0; top: calc(100% + 14px); z-index: 5;
+  width: 340px; padding: 10px;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .65);
+  transform-origin: top right;
+  opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.96);
+  transition: opacity .3s var(--ease-out), transform .45s var(--ease-out), visibility 0s .45s;
+}
+.theme-switch.is-open .theme-panel { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.theme-panel__title { margin: 6px 12px 10px; font-size: .78rem; font-weight: 700; color: var(--muted); }
+.theme-opts { display: grid; gap: 4px; }
+.theme-opt {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px;
+  width: 100%; padding: 12px; border-radius: 14px;
+  border: 1px solid transparent; background: none; color: var(--text);
+  text-align: left; cursor: pointer;
+  transition: background-color .25s, border-color .25s;
+}
+.theme-opt:hover { background: color-mix(in srgb, var(--bg-3) 70%, transparent); }
+.theme-opt[aria-checked="true"] { background: var(--bg-3); border-color: var(--line); }
+.theme-opt__sw { display: flex; gap: 3px; padding: 3px; border-radius: 9px; border: 1px solid var(--line); }
+.theme-opt__sw i { width: 12px; height: 30px; border-radius: 6px; display: block; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); }
+.theme-opt__name { display: block; font-weight: 700; font-size: .9rem; line-height: 1.3; }
+.theme-opt__mood { display: block; font-size: .78rem; color: var(--muted); line-height: 1.4; }
+.theme-opt__check { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--line); display: grid; place-items: center; transition: background-color .3s, border-color .3s; }
+.theme-opt__check svg { width: 12px; height: 12px; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .45s var(--ease-out); }
+.theme-opt[aria-checked="true"] .theme-opt__check { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.theme-opt[aria-checked="true"] .theme-opt__check svg { opacity: 1; transform: none; }
+
+/* Hamburger */
+.menu-btn { display: none; position: relative; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+.menu-btn span { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--text); border-radius: 2px; transition: transform .5s var(--ease-out), top .5s var(--ease-out); }
+.menu-btn span:nth-child(1) { top: 17px; }
+.menu-btn span:nth-child(2) { top: 25px; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { top: 21px; transform: rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { top: 21px; transform: rotate(-45deg); }
+
+/* Mobile menu panel */
+.mmenu {
+  position: fixed; inset: 0; z-index: 55;
+  display: flex; flex-direction: column; gap: 32px;
+  padding: calc(var(--topbar-h) + var(--nav-h) + 20px) var(--pad) 32px;
+  background: var(--bg); overflow-y: auto; overscroll-behavior: contain;
+  clip-path: inset(0 0 100% 0); visibility: hidden;
+  transition: clip-path .7s var(--ease-io), visibility 0s .7s;
+}
+.mmenu.is-open { clip-path: inset(0 0 0 0); visibility: visible; transition: clip-path .7s var(--ease-io); }
+.mmenu__links { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.mmenu__links li { border-bottom: 1px solid var(--line); overflow: hidden; }
+.mmenu__links a {
+  display: flex; align-items: center; gap: 16px; padding: 13px 0;
+  font-family: var(--font-display); font-stretch: 112%; font-weight: 560;
+  font-size: clamp(1.4rem, 5.6vw, 2.2rem); letter-spacing: -.02em; line-height: 1.1;
+  text-decoration: none; color: var(--text);
+  transform: translateY(100%); transition: transform .7s var(--ease-out);
+}
+.mmenu__text { flex: 1; min-width: 0; transition: color .4s; }
+.mmenu__arrow { width: 22px; height: 22px; color: var(--accent); flex: none; }
+.mmenu .cbox { width: 22px; height: 22px; border-radius: 7px; }
+.mmenu__links li.is-active .mmenu__text { color: var(--accent-2); }
+.mmenu.is-open .mmenu__links a { transform: none; transition-delay: calc(var(--i, 0) * .035s); }
+.mmenu__label { margin: 0 0 10px; font-size: .8rem; font-weight: 700; color: var(--muted); }
+.mmenu .theme-opt { border-color: var(--line); }
+.mmenu .btn { align-self: flex-start; }
+
+/* ---------- 6. HERO + GLOBE ------------------------------------------------
+   The globe fills the banner as a centred background. A theme-tinted overlay
+   (centre scrim, vignette, fine grid, grain) sits between it and the copy,
+   so every colour follows the active theme.                               */
+.hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-height: max(100svh, 720px);
+  display: flex; flex-direction: column;
+  padding-top: calc(var(--topbar-h) + var(--nav-h) + clamp(20px, 3.5vw, 48px));
+  padding-bottom: calc(var(--sheet-r) + clamp(28px, 3.5vw, 48px));
+  background:
+    radial-gradient(30% 36% at 50% 47%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%),
+    radial-gradient(62% 72% at 50% 46%, color-mix(in srgb, var(--bg-3) 72%, transparent), transparent 74%),
+    var(--bg);
+}
+/* Centred in the content area (left of the rail on desktop) */
+.hero__visual { position: absolute; top: 0; bottom: 0; left: 0; right: calc(var(--rail-inset) - var(--pad)); z-index: 0; pointer-events: none; }
+.globe {
+  position: absolute; left: 50%; top: 47%;
+  width: var(--globe); height: var(--globe);
+  margin: calc(var(--globe) / -2) 0 0 calc(var(--globe) / -2);
+  pointer-events: auto;
+}
+.globe canvas { width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.globe canvas.is-drag { cursor: grabbing; }
+.globe__label {
+  position: absolute; left: 0; top: 0; pointer-events: none; will-change: transform, opacity;
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 5px 11px 5px 9px; border-radius: 999px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  border: 1px solid var(--line);
+  font-size: .72rem; font-weight: 700; letter-spacing: .03em; white-space: nowrap; color: var(--text);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0;
+}
+.globe__label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.globe__label--global { color: var(--accent-2); }
+
+/* Theme-matched overlay: scrim behind the copy, edge vignette, top/bottom fades */
+.hero__overlay {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(44% 36% at 50% 46%, color-mix(in srgb, var(--bg) 66%, transparent) 0%, color-mix(in srgb, var(--bg) 36%, transparent) 58%, transparent 100%),
+    radial-gradient(85% 80% at 50% 47%, transparent 50%, color-mix(in srgb, var(--bg) 80%, transparent) 86%, var(--bg) 100%),
+    linear-gradient(180deg, color-mix(in srgb, var(--bg) 75%, transparent) 0%, transparent 20%, transparent 62%, var(--bg) 100%);
+}
+/* Fine editorial grid in the accent colour, strongest around the globe */
+.hero__overlay::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 79px, color-mix(in srgb, var(--accent) 8%, transparent) 79px 80px),
+    repeating-linear-gradient(0deg, transparent 0 79px, color-mix(in srgb, var(--accent) 5%, transparent) 79px 80px);
+  background-position: center;
+  -webkit-mask-image: radial-gradient(58% 60% at 50% 47%, #000 8%, transparent 78%);
+  mask-image: radial-gradient(58% 60% at 50% 47%, #000 8%, transparent 78%);
+}
+/* Film grain */
+.hero__overlay::after {
+  content: ""; position: absolute; inset: 0; opacity: .08; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* Copy sits centred on the globe. Pointer events pass through to the globe
+   (drag to rotate) everywhere except the links and buttons. */
+.hero__inner { position: relative; z-index: 2; flex: 1; display: grid; place-items: center; pointer-events: none; }
+.hero__copy { width: 100%; max-width: 1000px; text-align: center; }
+.hero__copy a, .hero__copy button { pointer-events: auto; }
+.hero .label { margin-bottom: 0; }
+.hero .label::after { content: ""; width: 28px; height: 1px; background: currentColor; }
+.hero__title { font-size: clamp(2.45rem, 1rem + 5.4vw, 6.8rem); line-height: .98; margin: .36em 0 .38em; text-wrap: initial; }
+.hero__title .line { display: block; }
+.hero__title .hl { color: var(--accent-2); }
+.hero__title:not([data-split-done]) .hl,
+.hero__title .hl .wi {
+  background: linear-gradient(100deg, var(--accent-2) 0%, var(--accent) 42%, var(--accent-2) 68%, var(--accent) 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  animation: ewg-sheen 7s ease-in-out infinite alternate;
+}
+@keyframes ewg-sheen { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+.hero__text { margin: 0 auto; max-width: 34em; color: color-mix(in srgb, var(--text) 72%, var(--muted)); font-size: clamp(1.04rem, .98rem + .3vw, 1.2rem); }
+.hero__ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(28px, 3vw, 40px); }
+.hero .btn--ghost { --btn-bg: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+
+.hero__foot { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; margin-top: clamp(20px, 3vw, 40px); }
+.hero__index { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.hero__index li + li { border-left: 1px solid var(--line); }
+.hero__index a { display: block; height: 100%; padding: 16px 18px 2px; text-decoration: none; transition: background-color .3s; }
+.hero__index li:first-child a { padding-left: 0; }
+.hero__index a:hover strong { color: var(--accent-2); }
+.hero__index strong { display: block; font-size: .92rem; font-weight: 700; transition: color .3s; }
+.hero__index span { display: block; font-size: .8rem; color: var(--muted); }
+.scroll-cue { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; color: var(--muted); text-decoration: none; font-size: .72rem; font-weight: 700; letter-spacing: .08em; }
+.scroll-cue__line { position: relative; width: 1px; height: 54px; background: var(--line); overflow: hidden; }
+.scroll-cue__line::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--accent); animation: ewg-scroll 2.2s var(--ease-io) infinite; }
+@keyframes ewg-scroll { to { top: 100%; } }
+
+/* JS-enhanced intro: hide hero parts until GSAP reveals them (never with reduced motion or if GSAP is missing) */
+.js:not(.is-static) [data-hero] { opacity: 0; }
+
+/* ---------- 7. SECTIONS ---------------------------------------------------- */
+/* 7.1 About */
+.about__head { max-width: 1060px; margin-bottom: clamp(48px, 6vw, 96px); }
+.about__body { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 56px; align-items: start; }
+.about__text { grid-column: 1 / span 5; }
+.about__lead { color: var(--ink); font-size: clamp(1.15rem, 1.02rem + .5vw, 1.45rem); line-height: 1.5; }
+.focus { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; border-top: 1px solid var(--line-ink); }
+.focus li { display: grid; grid-template-columns: 44px 1fr; gap: 4px 18px; padding: 20px 0; border-bottom: 1px solid var(--line-ink); }
+.focus svg { grid-row: span 2; width: 30px; height: 30px; color: var(--accent-deep); margin-top: 2px; }
+.focus strong { font-weight: 700; font-size: 1rem; }
+.focus span { color: var(--ink-muted); font-size: .94rem; }
+.about__figure { grid-column: 7 / -1; position: relative; margin: 0; }
+.about__figure .media { aspect-ratio: 5 / 6; }
+.about__caption { margin-top: 16px; font-size: .85rem; color: var(--ink-muted); display: flex; justify-content: space-between; gap: 16px; }
+.badge { position: absolute; left: clamp(-56px, -4vw, -24px); bottom: clamp(48px, 8vw, 110px); z-index: 2; width: clamp(120px, 12vw, 168px); aspect-ratio: 1; border-radius: 50%; background: var(--ink); color: var(--light); display: grid; place-items: center; }
+.badge__ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: ewg-spin 28s linear infinite; }
+.badge__ring text { font-family: var(--font-body); font-size: 10.6px; font-weight: 700; letter-spacing: .2em; fill: currentColor; text-transform: uppercase; }
+.badge .mark { width: 38%; height: 38%; color: var(--accent); }
+@keyframes ewg-spin { to { transform: rotate(360deg); } }
+
+/* 7.2 Business ecosystem */
+.biz-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: clamp(64px, 8vw, 128px); }
+.biz { position: relative; display: flex; flex-direction: column; gap: 24px; }
+.biz .media { aspect-ratio: 4 / 5; }
+.biz:nth-child(1) { grid-column: 1 / span 7; }
+.biz:nth-child(1) .media { aspect-ratio: 16 / 11; }
+.biz:nth-child(2) { grid-column: 9 / span 4; margin-top: clamp(40px, 11vw, 180px); }
+.biz:nth-child(3) { grid-column: 1 / span 4; }
+.biz:nth-child(4) { grid-column: 6 / span 7; margin-top: clamp(24px, 5vw, 80px); }
+.biz:nth-child(4) .media { aspect-ratio: 16 / 11; }
+.biz:nth-child(5) { grid-column: 2 / span 5; }
+.biz:nth-child(5) .media, .biz:nth-child(6) .media { aspect-ratio: 5 / 4; }
+.biz:nth-child(6) { grid-column: 8 / span 5; margin-top: clamp(40px, 9vw, 150px); }
+.biz__head { display: flex; align-items: baseline; gap: 16px; }
+.biz__num { font-family: var(--font-display); font-size: .85rem; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; flex: none; }
+.biz__title a { text-decoration: none; color: inherit; }
+.biz__title a::after { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: 6px; }
+.biz__title a:focus-visible { outline: none; }
+.biz__title a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 8px; }
+.biz__desc { margin: 0; color: var(--muted); max-width: 36em; }
+.biz__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.biz__meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.biz__cta { display: inline-flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 700; color: var(--accent-2); }
+.biz__cta svg { width: 16px; height: 16px; transition: transform .5s var(--ease-out); }
+.biz__arrow {
+  position: absolute; top: 18px; right: 18px; z-index: 2;
+  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: var(--on-accent);
+  transform: scale(.5) rotate(-45deg); opacity: 0;
+  transition: transform .6s var(--ease-out), opacity .4s;
+}
+.biz__arrow svg { width: 20px; height: 20px; }
+.biz:hover .media__zoom { transform: scale(1.06); }
+.biz:hover .media__tint, .biz:focus-within .media__tint { opacity: 0; }
+.biz:hover .biz__arrow, .biz:focus-within .biz__arrow { transform: none; opacity: 1; }
+.biz:hover .biz__cta svg { transform: translateX(4px) rotate(45deg); }
+@media (hover: none) { .biz__arrow { transform: none; opacity: 1; width: 46px; height: 46px; } .media__tint { opacity: .18; } }
+
+/* 7.3 Services */
+.services__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 56px; align-items: start; }
+.services__intro { grid-column: 1 / span 4; position: sticky; top: calc(var(--nav-h) + 48px); }
+.services__intro .lead { margin-top: 28px; }
+.services__intro .btn { margin-top: 36px; }
+.svc-list { grid-column: 6 / -1; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-ink); border-left: 1px solid var(--line-ink); }
+.svc { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 14px; min-height: 250px; padding: clamp(24px, 2.6vw, 40px); border-right: 1px solid var(--line-ink); border-bottom: 1px solid var(--line-ink); }
+.svc::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--light-2); transform: scaleY(0); transform-origin: 50% 100%; transition: transform .7s var(--ease-out); }
+.svc:hover::before { transform: scaleY(1); }
+.svc__icon { width: 46px; height: 46px; color: var(--accent-deep); margin-bottom: auto; }
+.svc__icon * { stroke-dasharray: 1; stroke-dashoffset: 0; }
+.svc:hover .svc__icon * { animation: ewg-draw 1.1s var(--ease-out) both; }
+@keyframes ewg-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.svc .h3 { margin-top: 28px; font-size: clamp(1.1rem, 1rem + .4vw, 1.32rem); }
+.svc p { margin: 0; color: var(--ink-muted); font-size: .95rem; }
+.svc__group { position: absolute; top: clamp(24px, 2.6vw, 40px); right: clamp(24px, 2.6vw, 40px); font-size: .74rem; font-weight: 700; color: var(--ink-muted); }
+
+/* 7.4 Global projects map */
+.gmap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: clamp(24px, 3vw, 56px); align-items: start; }
+.gmap__main { min-width: 0; }
+.gmap__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: clamp(16px, 2vw, 28px); }
+.chips { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; }
+.chip { border: 0; background: none; cursor: pointer; padding: 9px 16px; border-radius: 999px; color: var(--muted); font-size: .85rem; font-weight: 700; transition: background-color .3s, color .3s; }
+.chip:hover { color: var(--text); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.legend { display: flex; gap: 18px; margin: 0; padding: 0; list-style: none; font-size: .8rem; color: var(--muted); }
+.legend li { display: inline-flex; align-items: center; gap: 8px; }
+.gmap__stage { position: relative; width: 100%; aspect-ratio: 360 / 138; }
+.gmap__stage canvas, .gmap__stage svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.gmap__stage svg { overflow: visible; pointer-events: none; }
+.arc { fill: none; stroke: var(--accent); stroke-width: 1.2px; vector-effect: non-scaling-stroke; opacity: .28; stroke-dasharray: .015 .012; animation: ewg-dash 14s linear infinite; transition: opacity .5s; }
+.arc.is-active { opacity: .95; stroke: var(--accent-2); }
+@keyframes ewg-dash { to { stroke-dashoffset: -1; } }
+.mk { position: absolute; display: flex; align-items: center; gap: 8px; padding: 6px; margin: 0; border: 0; background: none; cursor: pointer; transform: translate(-12px, -50%); color: var(--text); }
+.mk--left { flex-direction: row-reverse; transform: translate(calc(-100% + 12px), -50%); }
+.mk__dot { position: relative; width: 12px; height: 12px; border-radius: 50%; flex: none; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.mk__dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--accent); animation: ewg-ring 2.6s var(--ease-out) infinite; }
+@keyframes ewg-ring { from { transform: scale(.6); opacity: 1; } to { transform: scale(2.6); opacity: 0; } }
+.mk__label { padding: 5px 10px; border-radius: 999px; white-space: nowrap; font-size: .76rem; font-weight: 700; background: color-mix(in srgb, var(--bg) 82%, transparent); border: 1px solid var(--line); transition: background-color .3s, color .3s, border-color .3s; }
+.mk:hover .mk__label { border-color: var(--accent); }
+.mk[aria-pressed="true"] .mk__label { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.mk.is-dim { opacity: .35; }
+/* Marker entrance (class added by IntersectionObserver; skipped when static) */
+.mk { transition: opacity .6s var(--ease-out); }
+.mk__dot { transition: transform .9s cubic-bezier(.34, 1.56, .64, 1); }
+.js:not(.is-static) .gmap__stage:not(.is-in) .mk { opacity: 0; }
+.js:not(.is-static) .gmap__stage:not(.is-in) .mk__dot { transform: scale(.2); }
+.gmap__stage.is-in .mk:nth-of-type(2), .gmap__stage.is-in .mk:nth-of-type(2) .mk__dot { transition-delay: .1s; }
+.gmap__stage.is-in .mk:nth-of-type(3), .gmap__stage.is-in .mk:nth-of-type(3) .mk__dot { transition-delay: .2s; }
+.gmap__stage.is-in .mk:nth-of-type(4), .gmap__stage.is-in .mk:nth-of-type(4) .mk__dot { transition-delay: .3s; }
+.mk.is-dim .mk__dot::after { animation: none; }
+.gmap__note { margin: 18px 0 0; font-size: .82rem; color: var(--muted); }
+.gmap__panel { border: 1px solid var(--line); border-radius: 22px; padding: 8px; background: color-mix(in srgb, var(--bg-2) 70%, transparent); }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.tab { padding: 12px 14px; border: 0; border-radius: 14px; background: none; cursor: pointer; text-align: left; color: var(--muted); font-size: .88rem; font-weight: 700; transition: background-color .3s, color .3s; }
+.tab:hover { color: var(--text); }
+.tab[aria-selected="true"] { background: var(--bg-3); color: var(--text); }
+.tab small { display: block; font-size: .74rem; font-weight: 600; color: var(--muted); }
+.tabpanel { padding: 22px 16px 10px; }
+.tabpanel__title { margin: 0; font-size: 1.35rem; }
+.tabpanel__count { margin: 4px 0 8px; font-size: .84rem; color: var(--muted); }
+.proj-list { list-style: none; margin: 0; padding: 0; }
+.proj { display: grid; gap: 6px; padding: 16px 0; border-top: 1px solid var(--line); }
+.proj strong { font-size: .98rem; }
+.proj p { margin: 0; font-size: .88rem; color: var(--muted); }
+.proj .tag { justify-self: start; }
+.proj-empty { margin: 0; padding: 16px 0; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+
+/* 7.5 Successful projects */
+.cases { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 64px; }
+.case { position: relative; }
+.case:nth-child(1) { grid-column: 1 / span 6; }
+.case:nth-child(2) { grid-column: 8 / span 5; margin-top: clamp(64px, 14vw, 240px); }
+.case .media { aspect-ratio: 4 / 5; }
+.case__mark {
+  position: absolute; top: 18px; left: 18px; z-index: 3;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 16px 6px 6px; border-radius: 999px;
+  background: var(--light); color: var(--ink); font-weight: 700; font-size: .85rem;
+}
+.case__mark span { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--light); }
+.case__mark svg { width: 18px; height: 18px; }
+.case__body { padding-top: 30px; }
+.case__body .h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); }
+.case dl { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 4px 40px; margin: 22px 0; padding: 18px 0; border-block: 1px solid var(--line-ink); }
+.case dt { font-size: .76rem; font-weight: 700; color: var(--ink-muted); grid-row: 1; }
+.case dd { margin: 0; font-weight: 700; font-size: .95rem; grid-row: 2; display: inline-flex; align-items: center; gap: 8px; }
+.case p { margin: 0; color: var(--ink-muted); max-width: 34em; }
+
+/* 7.6 Why EWG */
+.why__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 40px; align-items: start; }
+.why__aside { grid-column: 1 / span 5; position: sticky; top: calc(var(--nav-h) + 40px); }
+.orbit { width: min(100%, 400px); margin-top: clamp(32px, 4vw, 56px); }
+.orbit svg { width: 100%; height: auto; overflow: visible; }
+.orbit .o-ring { fill: none; stroke: var(--line); stroke-width: 1; }
+.orbit .o-dash { fill: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 2 9; opacity: .6; transform-box: fill-box; transform-origin: center; animation: ewg-spin 80s linear infinite; }
+.orbit .o-link { stroke: var(--accent); stroke-width: 1.2; transition: all .6s var(--ease-out); }
+.orbit .o-node circle { fill: var(--bg-2); stroke: var(--line); stroke-width: 1; transition: fill .5s, stroke .5s, r .5s var(--ease-out); }
+.orbit .o-node text { font-family: var(--font-display); font-size: 11px; font-weight: 600; fill: var(--muted); text-anchor: middle; dominant-baseline: central; transition: fill .5s; }
+.orbit .o-node.is-active circle { fill: var(--accent); stroke: var(--accent); r: 20; }
+.orbit .o-node.is-active text { fill: var(--on-accent); }
+.orbit .o-core { color: var(--accent); }
+.why__list { grid-column: 7 / -1; list-style: none; margin: 0; padding: 0; }
+.why__item { display: grid; grid-template-columns: 56px 1fr; gap: 10px 8px; padding: clamp(30px, 3.6vw, 52px) 0; border-top: 1px solid var(--line); }
+.why__item:last-child { border-bottom: 1px solid var(--line); }
+.why__item:nth-child(even) { margin-left: clamp(0px, 9%, 110px); }
+.why__num { grid-row: span 2; padding-top: .35em; font-family: var(--font-display); font-size: .85rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; transition: color .5s; }
+.why__item.is-active .why__num { color: var(--accent); }
+.why__item .h3 { font-size: clamp(1.35rem, 1.1rem + .9vw, 1.9rem); }
+.why__item p { margin: 0; color: var(--muted); max-width: 30em; }
+
+/* 7.7 Approach */
+.steps { position: relative; padding-top: 64px; }
+.steps__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(24px, 3vw, 56px); }
+.steps__track { position: absolute; left: 0; right: 0; top: 15px; height: 1px; background: var(--line-ink); }
+.steps__fill { position: absolute; inset: 0; background: var(--accent-deep); transform-origin: 0 50%; transform: scaleX(var(--p, 1)); }
+.step { position: relative; }
+.step__node { position: absolute; top: -57px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--light); border: 1.5px solid var(--line-ink); transition: background-color .5s, border-color .5s, box-shadow .6s var(--ease-out); }
+.step.is-on .step__node { background: var(--accent-deep); border-color: var(--accent-deep); box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent-deep) 16%, transparent); }
+.step__num { display: block; font-family: var(--font-display); font-stretch: 120%; font-weight: 300; font-size: clamp(3rem, 2rem + 3vw, 5rem); line-height: 1; color: var(--accent-deep); letter-spacing: -.04em; }
+.step .h3 { margin: 22px 0 10px; }
+.step p { margin: 0; color: var(--ink-muted); max-width: 22em; }
+
+/* 7.8 Careers */
+.careers__inner { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 32px; align-items: center; }
+.careers__title { grid-column: 1 / span 6; }
+.careers__aside { grid-column: 8 / -1; }
+.careers__aside .lead { margin-bottom: 32px; }
+
+/* 7.9 Call to action */
+.cta { overflow: hidden; text-align: center; background: var(--bg-2); padding-block: clamp(130px, 16vw, 250px) calc(clamp(130px, 16vw, 250px) + var(--sheet-r)); }
+.cta__bg { position: absolute; inset: 0; z-index: 0; }
+.cta__bg .media { position: absolute; inset: 0; border-radius: 0; background: var(--bg-2); }
+.cta__bg img { opacity: .5; }
+.cta__bg .media__tint { opacity: .55; }
+.cta__bg::after { content: ""; position: absolute; inset: 0; z-index: 2; background: radial-gradient(70% 70% at 50% 50%, color-mix(in srgb, var(--bg-2) 55%, transparent), var(--bg-2) 92%); }
+.cta__orbits { position: absolute; left: 50%; top: 50%; z-index: 1; width: max(1100px, 120vw); aspect-ratio: 2 / 1; transform: translate(-50%, -50%); pointer-events: none; }
+.cta__orbits svg { width: 100%; height: 100%; overflow: visible; }
+.cta__orbits .sway { transform-box: fill-box; transform-origin: center; animation: ewg-sway 20s ease-in-out infinite alternate; }
+.cta__orbits ellipse { fill: none; }
+.cta__orbits .o-base { stroke: var(--accent); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .3; }
+.cta__orbits .o-run { stroke: var(--accent-2); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: .05 .95; animation: ewg-run 18s linear infinite; }
+.cta__orbits .o-run--2 { animation-duration: 26s; animation-direction: reverse; stroke-dasharray: .035 .965; }
+@keyframes ewg-run { to { stroke-dashoffset: -1; } }
+@keyframes ewg-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.cta__inner { position: relative; z-index: 3; max-width: 1040px; margin-inline: auto; }
+.cta__title { font-size: clamp(2.7rem, 1rem + 6.6vw, 7.6rem); line-height: .96; }
+.cta .lead { margin: clamp(24px, 3vw, 36px) auto 0; max-width: 40em; }
+.cta__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(32px, 4vw, 48px); }
+
+/* 7.10 Contact */
+.contact__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: 56px; align-items: start; }
+.contact__intro { grid-column: 1 / span 5; position: sticky; top: calc(var(--nav-h) + 40px); }
+.contact__intro .lead { margin-top: 28px; }
+.contact__facts { margin: 40px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line-ink); }
+.contact__facts li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line-ink); font-size: .94rem; }
+.contact__facts span { color: var(--ink-muted); font-weight: 600; }
+.contact__facts a { color: var(--ink); font-weight: 700; text-decoration-color: var(--accent-deep); text-underline-offset: 4px; }
+.contact__form { grid-column: 7 / -1; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 20px; padding: clamp(24px, 3.2vw, 48px); border-radius: 24px; background: var(--light-2); border: 1px solid var(--line-ink); }
+.field { display: grid; gap: 8px; align-content: start; }
+.field--full { grid-column: 1 / -1; }
+.field label { font-size: .86rem; font-weight: 700; color: var(--ink); }
+.field label .opt { font-weight: 500; color: var(--ink-muted); }
+.input {
+  width: 100%; min-height: 54px; padding: 14px 16px;
+  border-radius: 12px; border: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  background: var(--light); color: var(--ink); font: inherit; font-size: 1rem;
+  transition: border-color .25s, box-shadow .25s, background-color .25s;
+}
+.input::placeholder { color: color-mix(in srgb, var(--ink) 45%, transparent); }
+.input:hover { border-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.input:focus { outline: none; border-color: var(--accent-deep); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-deep) 18%, transparent); }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--danger) 16%, transparent); }
+select.input {
+  appearance: none; -webkit-appearance: none; padding-right: 44px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 22px) 50%, calc(100% - 17px) 50%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+}
+textarea.input { min-height: 160px; resize: vertical; line-height: 1.55; }
+.field__error { margin: 0; font-size: .82rem; font-weight: 600; color: var(--danger); }
+.field__error:empty { display: none; }
+.hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; }
+.form__note { margin: 0; font-size: .82rem; color: var(--ink-muted); max-width: 26em; }
+.form__status { grid-column: 1 / -1; display: none; gap: 12px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; font-size: .92rem; line-height: 1.5; }
+.form__status.is-visible { display: flex; }
+.form__status svg { width: 20px; height: 20px; flex: none; margin-top: 1px; }
+.form__status[data-kind="notice"] { background: color-mix(in srgb, var(--accent-deep) 12%, var(--light)); border: 1px solid color-mix(in srgb, var(--accent-deep) 35%, transparent); color: var(--ink); }
+.form__status[data-kind="success"] { background: color-mix(in srgb, #2E7D4F 12%, var(--light)); border: 1px solid color-mix(in srgb, #2E7D4F 40%, transparent); color: var(--ink); }
+.form__status[data-kind="error"] { background: color-mix(in srgb, var(--danger) 8%, var(--light)); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); color: var(--ink); }
+
+/* 7.11 Footer */
+.footer { position: relative; margin-top: calc(-1 * var(--sheet-r)); border-radius: var(--sheet-r) var(--sheet-r) 0 0; background: var(--bg); padding-top: clamp(80px, 9vw, 140px); overflow: hidden; }
+.footer__top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 48px var(--gutter); }
+.footer__brand .brand .mark { width: 56px; height: 56px; }
+.footer__brand .brand__words { font-size: 14px; }
+.footer__statement { margin: 28px 0 0; max-width: 26em; color: var(--muted); }
+.footer__statement strong { display: block; margin-bottom: 8px; color: var(--text); font-family: var(--font-display); font-stretch: 110%; font-weight: 600; font-size: 1.15rem; letter-spacing: -.01em; }
+.footer__col h2 { margin: 0 0 18px; font-size: .8rem; font-weight: 700; color: var(--muted); letter-spacing: .02em; }
+.footer__col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.footer__col a, .linkbtn { color: var(--text); text-decoration: none; font-size: .95rem; transition: color .3s; }
+.footer__col a:hover, .linkbtn:hover { color: var(--accent-2); }
+.linkbtn { border: 0; background: none; padding: 0; cursor: pointer; }
+.footer__giant {
+  margin: clamp(56px, 7vw, 120px) 0 0; display: flex; justify-content: space-between; align-items: flex-end;
+  font-family: var(--font-display); font-stretch: 125%; font-weight: 600; letter-spacing: -.03em;
+  font-size: clamp(5.5rem, 27vw, 25rem); line-height: .78;
+  color: color-mix(in srgb, var(--text) 7%, var(--bg));
+  user-select: none;
+}
+.footer__giant span { display: inline-block; }
+.footer__bottom { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 28px; padding-block: 26px; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
+.footer__legal { display: flex; flex-wrap: wrap; gap: 24px; }
+.footer__legal .linkbtn { font-size: .85rem; color: var(--muted); }
+.to-top { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; }
+.to-top span { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: border-color .3s, transform .5s var(--ease-out); }
+.to-top svg { width: 16px; height: 16px; transform: rotate(-45deg); }
+.to-top:hover span { border-color: var(--accent); transform: translateY(-3px); }
+
+/* ---------- 8. DIALOGS ----------------------------------------------------- */
+.dialog { width: min(92vw, 540px); padding: 0; border: 1px solid var(--line); border-radius: 22px; background: var(--bg-2); color: var(--text); }
+.dialog::backdrop { background: rgba(5, 8, 15, .6); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.dialog__body { padding: clamp(24px, 4vw, 40px); }
+.dialog h2 { margin: 0 0 14px; font-size: 1.6rem; }
+.dialog p { margin: 0 0 14px; color: var(--muted); }
+.dialog form { margin-top: 24px; }
+
+/* ---------- 9. RESPONSIVE -------------------------------------------------- */
+@media (min-width: 1440px) { .theme-btn__text { display: inline; } }
+
+/* Desktop: the section rail takes the right edge. Page content gets enough
+   right padding to clear it; the header aligns its actions with the rail. */
+@media (min-width: 1280px) {
+  :root { --rail-inset: max(var(--pad), calc(var(--rail-w) + var(--rail-right) + var(--rail-gap) - max(0px, (100vw - var(--max)) / 2))); }
+  main .wrap, .footer .wrap { padding-right: var(--rail-inset); }
+  .site-header .wrap { max-width: none; padding-left: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))); padding-right: var(--rail-right); }
+  .rail-wrap { display: flex; }
+  .progress { display: none; }
+}
+@media (min-width: 1280px) and (max-height: 720px) {
+  .rail__link { padding-block: 7px; }
+  .rail__head { padding-bottom: 9px; margin-bottom: 4px; }
+}
+
+@media (max-width: 1279px) {
+  .menu-btn { display: inline-block; }
+}
+
+@media (max-width: 1023px) {
+  .hero__foot { grid-template-columns: 1fr; }
+  .hero__index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero__index li:nth-child(3) { border-left: 0; }
+  .hero__index li:nth-child(3) a { padding-left: 0; }
+  .hero__index li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .hero__index a { padding-bottom: 14px; }
+  .scroll-cue { display: none; }
+  .sec-head__title, .sec-head__aside { grid-column: 1 / -1; }
+  .about__text { grid-column: 1 / -1; }
+  .about__figure { grid-column: 1 / -1; max-width: 640px; margin-left: auto; }
+  .biz:nth-child(n) { grid-column: span 6; margin-top: 0; }
+  .biz:nth-child(n) .media { aspect-ratio: 4 / 3.4; }
+  .biz:nth-child(even) { margin-top: 64px; }
+  .services__intro { grid-column: 1 / -1; position: static; }
+  .svc-list { grid-column: 1 / -1; }
+  .gmap { grid-template-columns: 1fr; }
+  .gmap__panel { max-width: 640px; }
+  .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .cases .case:nth-child(n) { grid-column: span 6; }
+  .case:nth-child(2) { margin-top: 96px; }
+  .why__aside { grid-column: 1 / -1; position: static; display: grid; grid-template-columns: 1fr 220px; gap: 32px; align-items: center; }
+  .orbit { margin-top: 0; }
+  .why__list { grid-column: 1 / -1; }
+  .steps { padding: 0 0 0 44px; }
+  .steps__list { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 56px; }
+  .steps__track { left: 7px; right: auto; top: 6px; bottom: 6px; width: 1px; height: auto; }
+  .steps__fill { transform-origin: 50% 0; transform: scaleY(var(--p, 1)); }
+  .step__node { top: 6px; left: -44px; }
+  .careers__title, .careers__aside { grid-column: 1 / -1; }
+  .contact__intro, .contact__form { grid-column: 1 / -1; position: static; }
+  .footer__top { grid-template-columns: 1fr 1fr; }
+  .footer__brand { grid-column: 1 / -1; }
+}
+
+@media (max-width: 767px) {
+  :root { --nav-h: 68px; --topbar-h: 34px; }
+  .topbar__link { display: none; }
+  .topbar { font-size: .72rem; }
+  .topbar__inner { justify-content: center; }
+  .brand .mark { width: 36px; height: 36px; }
+  .brand__words { font-size: 10.5px; }
+  .hero { min-height: auto; }
+  .nav__cta { display: none; }
+  .globe__label { display: none; }
+  .hero__overlay {
+    background:
+      radial-gradient(72% 42% at 50% 44%, color-mix(in srgb, var(--bg) 72%, transparent) 0%, color-mix(in srgb, var(--bg) 42%, transparent) 60%, transparent 100%),
+      radial-gradient(85% 80% at 50% 47%, transparent 50%, color-mix(in srgb, var(--bg) 80%, transparent) 86%, var(--bg) 100%),
+      linear-gradient(180deg, color-mix(in srgb, var(--bg) 75%, transparent) 0%, transparent 20%, transparent 62%, var(--bg) 100%);
+  }
+  .hero__index strong { font-size: .88rem; }
+  .hero__index a { padding-right: 10px; }
+  .hero__index li:nth-child(2) a, .hero__index li:nth-child(4) a { padding-left: 14px; }
+  .biz:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+  .biz:nth-child(n) .media { aspect-ratio: 4 / 3; }
+  .svc-list { grid-template-columns: 1fr; }
+  .svc { min-height: 0; }
+  .chips { width: 100%; justify-content: space-between; }
+  .chip { flex: 1; padding-inline: 8px; }
+  .mk__label { font-size: .68rem; padding: 3px 7px; }
+  .mk:not([aria-pressed="true"]) .mk__label { display: none; }
+  .mk--left, .mk { transform: translate(-12px, -50%); flex-direction: row; }
+  .mk--left[aria-pressed="true"] { flex-direction: row-reverse; transform: translate(calc(-100% + 12px), -50%); }
+  .tabs { grid-template-columns: 1fr 1fr; }
+  .cases .case:nth-child(n) { grid-column: 1 / -1; margin-top: 0; }
+  .case dl { grid-template-columns: 1fr 1fr; column-gap: 20px; }
+  .case dt, .case dd { grid-row: auto; }
+  .why__aside { grid-template-columns: 1fr; }
+  .orbit { width: min(100%, 300px); }
+  .why__item:nth-child(even) { margin-left: 0; }
+  .why__item { grid-template-columns: 44px 1fr; }
+  .steps__list { grid-template-columns: 1fr; }
+  .form { grid-template-columns: 1fr; }
+  .contact__facts li { grid-template-columns: 1fr; gap: 2px; }
+  .footer__top { grid-template-columns: 1fr; }
+  .footer__bottom { flex-direction: column; align-items: flex-start; }
+  .theme-panel { position: fixed; left: 12px; right: 12px; top: auto; bottom: 12px; width: auto; transform-origin: 50% 100%; transform: translateY(16px); }
+  .badge { left: 12px; bottom: 12px; }
+}
+
+@media (max-width: 420px) {
+  .nav__actions .theme-btn .swatches { display: none; }
+  .brand__words { font-size: 9.5px; letter-spacing: .08em; }
+  .btn { padding-left: 22px; }
+  .hero__ctas .btn { width: 100%; justify-content: space-between; }
+}
+@media (max-width: 359px) {
+  .brand__words { display: none; }
+}
+
+/* ---------- 10. MOTION PREFERENCES ---------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+  ::view-transition-new(root) { animation: none; }
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ======================================================================
+     SVG SPRITE — EWG monogram + shared icons
+     The mark: three pillars read as a W (and, turned on their side, an E);
+     the open ring that holds them is the G — and the globe.
+     ====================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ewg-mark" viewBox="0 0 64 64">
+    <g fill="none" stroke="currentColor">
+      <path d="M52.8 13.3A28 28 0 1 0 60 32H50" stroke-width="2.6"/>
+      <path d="M20 18V45H44V18M32 45V31" stroke-width="5"/>
+    </g>
+  </symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 12 12"><path d="m2.5 4.5 3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 1.5-2.2-.6-1.4.2-2.8 1.7-2.8H18a2.5 2.5 0 0 0 2.5-2.5c0-5.4-3.8-9.5-8.5-9.5z"/><circle cx="7.8" cy="11" r="1.1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="7.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.8" r="1.1" fill="currentColor" stroke="none"/></g></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6.5a3.5 3.5 0 0 0 0-7h-5a3.5 3.5 0 0 1 0-7H16"/></g></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M18.5 19c0 1.5-2 2.5-5 2.5"/></g></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3.5 3.5 8 12 12.5 20.5 8z"/><path d="M3.5 12 12 16.5 20.5 12M3.5 16 12 20.5 20.5 16"/></g></symbol>
+  <symbol id="i-nib" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3.5 18.5 10 15 18H9L5.5 10z"/><path d="M12 3.5V11"/><circle cx="12" cy="12.6" r="1.6"/><path d="M8 21h8"/></g></symbol>
+  <symbol id="i-solar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16l-2 8H6z"/><path d="M5 15h14M10 11l-.8 8M14 11l.8 8"/><path d="M12 2.5v2.5M6.5 4.5 7.8 6M17.5 4.5 16.2 6"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 19.5 6v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.3 2.8 2.7L16 9.5"/></g></symbol>
+</svg>
+
+<!-- ======================================================================
+     01 + 02 — ANNOUNCEMENT BAR + NAVIGATION
+     ====================================================================== -->
+<header class="site-header">
+  <div class="topbar">
+    <div class="wrap topbar__inner">
+      <p class="topbar__msg"><span class="topbar__pulse" aria-hidden="true"></span><span>Connecting Businesses &amp; Opportunities Across Borders.</span></p>
+      <a class="topbar__link" href="#contact">Partner with EWG</a>
+    </div>
+  </div>
+
+  <div class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#home" aria-label="The Executive World Group, back to top">
+        <svg class="mark" aria-hidden="true"><use href="#ewg-mark"/></svg>
+        <span class="brand__words" aria-hidden="true"><span>The Executive</span><span>World Group</span></span>
+      </a>
+
+      <div class="nav__actions">
+        <!-- Three-theme switcher -->
+        <div class="theme-switch">
+          <button class="theme-btn" type="button" aria-expanded="false" aria-controls="theme-panel" aria-label="Appearance: choose a color theme">
+            <svg aria-hidden="true"><use href="#i-palette"/></svg>
+            <span class="theme-btn__text">Appearance</span>
+            <span class="swatches" aria-hidden="true"><i style="background:var(--accent)"></i><i style="background:var(--accent-2)"></i><i style="background:var(--light)"></i></span>
+          </button>
+          <div class="theme-panel" id="theme-panel" inert>
+            <p class="theme-panel__title" id="theme-panel-title">Appearance</p>
+            <div class="theme-opts" role="radiogroup" aria-labelledby="theme-panel-title" data-theme-options></div>
+          </div>
+        </div>
+
+        <a class="btn btn--primary btn--sm nav__cta" href="#contact" data-magnetic>
+          <span class="btn__label"><span>Let’s Talk</span><span aria-hidden="true">Let’s Talk</span></span>
+          <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <span class="progress" aria-hidden="true"></span>
+  </div>
+</header>
+
+<!-- ======================================================================
+     SECTION RAIL — desktop navigation (from 1280px)
+     A vertical index fixed to the right edge. The checkbox before each item
+     ticks when its section reaches the reading line; earlier items stay
+     marked as passed, and a dot travels down the track to the next box.
+     ====================================================================== -->
+<div class="rail-wrap">
+  <nav class="rail" aria-label="Main">
+    <div class="rail__head">
+      <p class="rail__title">On this page</p>
+      <p class="rail__count" aria-hidden="true"><b data-rail-current>01</b> / 10</p>
+    </div>
+    <div class="rail__body">
+      <span class="rail__glow" aria-hidden="true"></span>
+      <span class="rail__track" aria-hidden="true"><span class="rail__fill"></span><span class="rail__dot"></span></span>
+      <ol class="rail__list" role="list">
+        <li class="rail__item is-active"><a class="rail__link" href="#home" data-rail-link="home"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="rail__text">Home</span><span class="rail__num" aria-hidden="true">01</span></a></li>
+        <li class="rail__item"><a class="rail__link" href="#about" data-rail-link="about"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="rail__text">About</span><span class="rail__num" aria-hidden="true">02</span></a></li>
+        <li class="rail__item"><a class="rail__link" href="#businesses" data-rail-link="businesses"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="rail__text">Our Businesses</span><span class="rail__num" aria-hidden="true">03</span></a></li>
+        <li class="rail__item"><a class="rail__link" href="#services" data-rail-link="services"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="rail__text">Services</span><span class="rail__num" aria-hidden="true">04</span></a></li>
+        <li class="rail__item"><a class="rail__link" href="#projects" data-rail-link="projects"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="rail__text">Global Projects</span><span class="rail__num" aria-hidden="true">05</span></a></li>
+        <li class="rail__item"><a class="rail__link" href="#success" data-rail-link="success"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="rail__text">Success Stories</span><span class="rail__num" aria-hidden="true">06</span></a></li>
+        <li class="rail__item"><a class="rail__link" href="#why" data-rail-link="why"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="rail__text">Why EWG</span><span class="rail__num" aria-hidden="true">07</span></a></li>
+        <li class="rail__item"><a class="rail__link" href="#approach" data-rail-link="approach"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="rail__text">Our Approach</span><span class="rail__num" aria-hidden="true">08</span></a></li>
+        <li class="rail__item"><a class="rail__link" href="#careers" data-rail-link="careers"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="rail__text">Careers</span><span class="rail__num" aria-hidden="true">09</span></a></li>
+        <li class="rail__item"><a class="rail__link" href="#contact" data-rail-link="contact"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="rail__text">Contact</span><span class="rail__num" aria-hidden="true">10</span></a></li>
+      </ol>
+    </div>
+  </nav>
+</div>
+
+<!-- Mobile navigation panel -->
+<div class="mmenu" id="mobile-menu" inert>
+  <nav aria-label="Mobile">
+    <ul class="mmenu__links" role="list">
+      <li class="is-active" style="--i:0"><a href="#home" data-rail-link="home"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="mmenu__text">Home</span><svg class="mmenu__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li style="--i:1"><a href="#about" data-rail-link="about"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="mmenu__text">About</span><svg class="mmenu__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li style="--i:2"><a href="#businesses" data-rail-link="businesses"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="mmenu__text">Our Businesses</span><svg class="mmenu__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li style="--i:3"><a href="#services" data-rail-link="services"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="mmenu__text">Services</span><svg class="mmenu__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li style="--i:4"><a href="#projects" data-rail-link="projects"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="mmenu__text">Global Projects</span><svg class="mmenu__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li style="--i:5"><a href="#success" data-rail-link="success"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="mmenu__text">Success Stories</span><svg class="mmenu__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li style="--i:6"><a href="#why" data-rail-link="why"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="mmenu__text">Why EWG</span><svg class="mmenu__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li style="--i:7"><a href="#approach" data-rail-link="approach"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="mmenu__text">Our Approach</span><svg class="mmenu__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li style="--i:8"><a href="#careers" data-rail-link="careers"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="mmenu__text">Careers</span><svg class="mmenu__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      <li style="--i:9"><a href="#contact" data-rail-link="contact"><span class="cbox" aria-hidden="true"><svg viewBox="0 0 12 12" focusable="false"><path d="M2.6 6.3 5 8.6l4.4-5" pathLength="1"/></svg></span><span class="mmenu__text">Contact</span><svg class="mmenu__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+    </ul>
+  </nav>
+  <div>
+    <p class="mmenu__label" id="m-theme-label">Appearance</p>
+    <div class="theme-opts" role="radiogroup" aria-labelledby="m-theme-label" data-theme-options></div>
+  </div>
+  <a class="btn btn--primary" href="#contact">
+    <span class="btn__label"><span>Let’s Talk</span><span aria-hidden="true">Let’s Talk</span></span>
+    <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+  </a>
+</div>
+
+<main id="main">
+
+<!-- ======================================================================
+     03 — CINEMATIC HERO
+     ====================================================================== -->
+<section class="hero" id="home" data-rail="home" aria-labelledby="hero-title">
+  <!-- Background: the globe, centred, under a theme-tinted overlay -->
+  <div class="hero__visual" data-hero>
+    <div class="globe" id="globe">
+      <canvas aria-hidden="true"></canvas>
+      <span class="globe__label" data-label="uk" aria-hidden="true">UK</span>
+      <span class="globe__label" data-label="us" aria-hidden="true">USA</span>
+      <span class="globe__label" data-label="ca" aria-hidden="true">Canada</span>
+      <span class="globe__label globe__label--global" data-label="global" aria-hidden="true">Global</span>
+    </div>
+    <div class="hero__overlay" aria-hidden="true"></div>
+    <p class="sr-only">Illustration: a rotating dotted globe with route arcs linking the United Kingdom, the United States, Canada and international destinations.</p>
+  </div>
+
+  <div class="wrap hero__inner">
+    <div class="hero__copy">
+      <p class="label" data-hero data-hero-fade>The Executive World Group</p>
+      <h1 class="hero__title display" id="hero-title" data-hero>
+        <span class="line">One Group.</span>
+        <span class="line">A <span class="hl">World</span> of</span>
+        <span class="line">Possibilities.</span>
+      </h1>
+      <p class="hero__text" data-hero data-hero-fade>From international travel ventures to business operations and creative solutions, EWG connects expertise, people, and opportunities across industries.</p>
+      <div class="hero__ctas" data-hero data-hero-fade>
+        <a class="btn btn--primary" href="#businesses" data-magnetic>
+          <span class="btn__label"><span>Explore Our Businesses</span><span aria-hidden="true">Explore Our Businesses</span></span>
+          <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        </a>
+        <a class="btn btn--ghost btn--plain" href="#contact" data-enquire="partnership" data-magnetic>
+          <span class="btn__label"><span>Partner With EWG</span><span aria-hidden="true">Partner With EWG</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero__foot">
+    <ul class="hero__index" role="list" data-hero data-hero-fade>
+      <li><a href="#biz-travel"><strong>Travel ventures</strong><span>UK, USA, Canada &amp; worldwide</span></a></li>
+      <li><a href="#biz-hajj"><strong>Hajj &amp; Umrah</strong><span>Journeys to the holy cities</span></a></li>
+      <li><a href="#services"><strong>Customer operations</strong><span>Chat, calls &amp; 24/7 support</span></a></li>
+      <li><a href="#biz-marketing"><strong>Creative services</strong><span>Digital marketing &amp; design</span></a></li>
+    </ul>
+    <a class="scroll-cue" href="#about" data-hero data-hero-fade><span class="scroll-cue__line" aria-hidden="true"></span>Scroll</a>
+  </div>
+</section>
+
+<!-- ======================================================================
+     04 — CORPORATE INTRODUCTION
+     ====================================================================== -->
+<section class="section sheet about" id="about" data-rail="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about__head">
+      <p class="label">Who we are</p>
+      <h2 class="h2 display" id="about-title" data-split>Different Industries. One Forward-Thinking Group.</h2>
+    </div>
+    <div class="about__body">
+      <div class="about__text">
+        <p class="lead about__lead" data-reveal>The Executive World Group brings together diverse business initiatives across travel, customer operations, business support, and creative services. Our approach is built around connecting people, delivering specialized solutions, and creating opportunities for sustainable growth.</p>
+        <ul class="focus" role="list">
+          <li data-reveal><svg aria-hidden="true"><use href="#i-route"/></svg><strong>Travel</strong><span>Agencies serving the UK, USA and Canada, worldwide holidays, and Hajj &amp; Umrah journeys.</span></li>
+          <li data-reveal><svg aria-hidden="true"><use href="#i-headset"/></svg><strong>Customer operations</strong><span>Live chat, customer support, and inbound and outbound calling.</span></li>
+          <li data-reveal><svg aria-hidden="true"><use href="#i-layers"/></svg><strong>Business support</strong><span>Round-the-clock agent availability for ongoing operations.</span></li>
+          <li data-reveal><svg aria-hidden="true"><use href="#i-nib"/></svg><strong>Creative services</strong><span>Digital marketing and graphic design for brands and businesses.</span></li>
+        </ul>
+      </div>
+      <figure class="about__figure">
+        <div class="media media--parallax" data-mask data-parallax data-fallback="The Executive World Group">
+          <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&amp;fit=crop&amp;w=1920&amp;q=70 1920w" sizes="(max-width: 1023px) 92vw, 46vw" alt="Glass office towers seen from street level, rising into a pale sky" loading="lazy" decoding="async" width="1600" height="1200">
+          <span class="media__tint" aria-hidden="true"></span>
+        </div>
+        <div class="badge" aria-hidden="true">
+          <svg class="badge__ring" viewBox="0 0 160 160">
+            <defs><path id="badge-circle" d="M80 80m-62 0a62 62 0 1 1 124 0a62 62 0 1 1-124 0"/></defs>
+            <text><textPath href="#badge-circle">One Group • Global Possibilities • EWG •</textPath></text>
+          </svg>
+          <svg class="mark"><use href="#ewg-mark"/></svg>
+        </div>
+        <figcaption class="about__caption"><span>Four areas of activity under one group</span><span>theexecutiveworldgroup.com</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     05 — BUSINESS PORTFOLIO
+     Cards link to the contact form with the matching service pre-selected.
+     ====================================================================== -->
+<section class="section section--alt" id="businesses" data-rail="businesses" aria-labelledby="biz-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <div class="sec-head__title">
+        <p class="label">Our business ecosystem</p>
+        <h2 class="h2 display" id="biz-title" data-split>Multiple Ventures. A Shared Vision.</h2>
+      </div>
+      <p class="lead sec-head__aside" data-reveal>Six areas of activity, from travel to creative services. Select any of them to start an inquiry about it.</p>
+    </header>
+
+    <div class="biz-grid">
+      <article class="biz" id="biz-travel">
+        <div class="media" data-mask data-fallback="International Travel">
+          <div class="media__zoom"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=1920&amp;q=70 1920w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 56vw" alt="View from an aircraft window of a wing above sunlit clouds" loading="lazy" decoding="async" width="1600" height="1200"></div>
+          <span class="media__tint" aria-hidden="true"></span>
+        </div>
+        <span class="biz__arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        <div class="biz__head"><span class="biz__num">01</span><h3 class="h3 biz__title"><a href="#contact" data-enquire="travel">International Travel<span class="sr-only">: start an inquiry</span></a></h3></div>
+        <p class="biz__desc">Travel operations connecting customers with opportunities to explore destinations across the United Kingdom, United States, Canada, and beyond.</p>
+        <div class="biz__foot">
+          <div class="biz__meta"><span class="tag status status--ongoing">Ongoing</span><span class="tag">UK</span><span class="tag">USA</span><span class="tag">Canada</span></div>
+          <span class="biz__cta" aria-hidden="true">Inquire <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </article>
+
+      <article class="biz" id="biz-hajj">
+        <div class="media" data-mask data-fallback="Hajj &amp; Umrah">
+          <div class="media__zoom"><img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&amp;fit=crop&amp;w=1920&amp;q=70 1920w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 33vw" alt="Masjid an-Nabawi in Madinah, its minarets and green dome lit by the evening sun" loading="lazy" decoding="async" width="1600" height="1200"></div>
+          <span class="media__tint" aria-hidden="true"></span>
+        </div>
+        <span class="biz__arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        <div class="biz__head"><span class="biz__num">02</span><h3 class="h3 biz__title"><a href="#contact" data-enquire="hajj-umrah">Hajj &amp; Umrah<span class="sr-only">: start an inquiry</span></a></h3></div>
+        <p class="biz__desc">Dedicated travel initiatives supporting pilgrims undertaking meaningful journeys to the holy cities.</p>
+        <div class="biz__foot">
+          <div class="biz__meta"><span class="tag status status--ongoing">Ongoing</span></div>
+          <span class="biz__cta" aria-hidden="true">Inquire <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </article>
+
+      <article class="biz" id="biz-holidays">
+        <div class="media" data-mask data-fallback="Holidays &amp; Vacations">
+          <div class="media__zoom"><img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&amp;fit=crop&amp;w=1920&amp;q=70 1920w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 33vw" alt="Resort swimming pool framed by palm trees, with forested mountains beyond" loading="lazy" decoding="async" width="1600" height="1200"></div>
+          <span class="media__tint" aria-hidden="true"></span>
+        </div>
+        <span class="biz__arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        <div class="biz__head"><span class="biz__num">03</span><h3 class="h3 biz__title"><a href="#contact" data-enquire="holidays">Holidays &amp; Vacations<span class="sr-only">: start an inquiry</span></a></h3></div>
+        <p class="biz__desc">Worldwide holiday and vacation experiences designed around discovering destinations and creating memorable journeys.</p>
+        <div class="biz__foot">
+          <div class="biz__meta"><span class="tag status status--ongoing">Ongoing</span><span class="tag">Worldwide</span></div>
+          <span class="biz__cta" aria-hidden="true">Inquire <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </article>
+
+      <article class="biz" id="biz-cx">
+        <div class="media" data-mask data-fallback="Customer Experience &amp; BPO">
+          <div class="media__zoom"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&amp;fit=crop&amp;w=1920&amp;q=70 1920w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 56vw" alt="Large open-plan operations floor with rows of staffed workstations" loading="lazy" decoding="async" width="1600" height="1200"></div>
+          <span class="media__tint" aria-hidden="true"></span>
+        </div>
+        <span class="biz__arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        <div class="biz__head"><span class="biz__num">04</span><h3 class="h3 biz__title"><a href="#contact" data-enquire="customer-experience">Customer Experience &amp; BPO<span class="sr-only">: start an inquiry</span></a></h3></div>
+        <p class="biz__desc">Specialized customer engagement, chat support, and inbound and outbound calling operations for businesses.</p>
+        <div class="biz__foot">
+          <div class="biz__meta"><span class="tag">Service</span><span class="tag">24/7</span></div>
+          <span class="biz__cta" aria-hidden="true">Inquire <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </article>
+
+      <article class="biz" id="biz-marketing">
+        <div class="media" data-mask data-fallback="Digital Marketing">
+          <div class="media__zoom"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&amp;fit=crop&amp;w=1920&amp;q=70 1920w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 40vw" alt="Laptop screen showing website analytics charts" loading="lazy" decoding="async" width="1600" height="1200"></div>
+          <span class="media__tint" aria-hidden="true"></span>
+        </div>
+        <span class="biz__arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        <div class="biz__head"><span class="biz__num">05</span><h3 class="h3 biz__title"><a href="#contact" data-enquire="digital-marketing">Digital Marketing<span class="sr-only">: start an inquiry</span></a></h3></div>
+        <p class="biz__desc">Digital strategies and marketing services designed to strengthen brand visibility and support business growth.</p>
+        <div class="biz__foot">
+          <div class="biz__meta"><span class="tag">Service</span></div>
+          <span class="biz__cta" aria-hidden="true">Inquire <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </article>
+
+      <article class="biz" id="biz-design">
+        <div class="media" data-mask data-fallback="Graphic Design &amp; Creative">
+          <div class="media__zoom"><img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&amp;fit=crop&amp;w=1920&amp;q=70 1920w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 40vw" alt="Designer sketching on a drawing tablet with a stylus beside a keyboard" loading="lazy" decoding="async" width="1600" height="1200"></div>
+          <span class="media__tint" aria-hidden="true"></span>
+        </div>
+        <span class="biz__arrow" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+        <div class="biz__head"><span class="biz__num">06</span><h3 class="h3 biz__title"><a href="#contact" data-enquire="graphic-design">Graphic Design &amp; Creative<span class="sr-only">: start an inquiry</span></a></h3></div>
+        <p class="biz__desc">Creative visual solutions that help businesses communicate their identity with clarity and consistency.</p>
+        <div class="biz__foot">
+          <div class="biz__meta"><span class="tag">Service</span></div>
+          <span class="biz__cta" aria-hidden="true">Inquire <svg><use href="#i-arrow"/></svg></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     06 — SERVICES
+     ====================================================================== -->
+<section class="section sheet services" id="services" data-rail="services" aria-labelledby="svc-title">
+  <div class="wrap services__grid">
+    <div class="services__intro">
+      <h2 class="h2 display" id="svc-title" data-split>Operational Excellence. Creative Thinking. Business Growth.</h2>
+      <p class="lead" data-reveal>Trained agents for customer operations, plus marketing and design for the brands behind them.</p>
+      <a class="btn btn--primary" href="#contact" data-enquire="customer-experience" data-magnetic>
+        <span class="btn__label"><span>Discuss your requirements</span><span aria-hidden="true">Discuss your requirements</span></span>
+        <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+
+    <ul class="svc-list" role="list">
+      <li class="svc">
+        <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" pathLength="1"/><path d="M12 7.5V12l3 2" pathLength="1"/><path d="M12 1.8v1.7M12 20.5v1.7M1.8 12h1.7M20.5 12h1.7" pathLength="1"/></svg>
+        <h3 class="h3">24/7 Agent Availability</h3>
+        <p>Round-the-clock agents for businesses that need customer operations covered at every hour.</p>
+      </li>
+      <li class="svc">
+        <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5h17v11h-11l-4.5 3.5V16h-1.5z" pathLength="1"/><path d="M8 10.5h.5M11.75 10.5h.5M15.5 10.5h.5" stroke-width="2" pathLength="1"/></svg>
+        <h3 class="h3">Specialized Live Chat Support</h3>
+        <p>Professionally trained agents handling live chat and customer engagement.</p>
+      </li>
+      <li class="svc">
+        <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5" pathLength="1"/><rect x="3.5" y="13" width="4" height="6" rx="1.5" pathLength="1"/><rect x="16.5" y="13" width="4" height="6" rx="1.5" pathLength="1"/><path d="M18.5 19c0 1.5-2 2.5-5 2.5" pathLength="1"/></svg>
+        <h3 class="h3">Customer Support Operations</h3>
+        <p>Trained agents managing customer service inquiries and ongoing support for businesses.</p>
+      </li>
+      <li class="svc">
+        <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 4h3l1.6 4-2 1.3a10 10 0 0 0 5 5l1.3-2 4 1.6v3a1.9 1.9 0 0 1-2 1.9A15.5 15.5 0 0 1 3.3 5.9 1.9 1.9 0 0 1 5.2 4z" pathLength="1"/><path d="M21 3l-5.5 5.5M15.5 4.5v4h4" pathLength="1"/></svg>
+        <h3 class="h3">Inbound Call Handling</h3>
+        <p>Agents answering incoming customer inquiries and support calls.</p>
+      </li>
+      <li class="svc">
+        <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 4h3l1.6 4-2 1.3a10 10 0 0 0 5 5l1.3-2 4 1.6v3a1.9 1.9 0 0 1-2 1.9A15.5 15.5 0 0 1 3.3 5.9 1.9 1.9 0 0 1 5.2 4z" pathLength="1"/><path d="M15.5 8.5 21 3M17 3h4v4" pathLength="1"/></svg>
+        <h3 class="h3">Outbound Calling</h3>
+        <p>Outbound calls covering sales communication, follow-ups and business support.</p>
+      </li>
+      <li class="svc">
+        <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20.5h18" pathLength="1"/><path d="M3.5 16 9 10.5l3.5 3.5 8-8" pathLength="1"/><path d="M15 6h5.5v5.5" pathLength="1"/></svg>
+        <h3 class="h3">Sales Support</h3>
+        <p>Trained agents supporting sales conversations and customer communication.</p>
+      </li>
+      <li class="svc">
+        <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="2" pathLength="1"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4M16.2 7.8a6 6 0 0 1 0 8.4" pathLength="1"/><path d="M5 19a10 10 0 0 1 0-14M19 5a10 10 0 0 1 0 14" pathLength="1"/></svg>
+        <h3 class="h3">Digital Marketing</h3>
+        <p>Marketing services that improve brand visibility, audience engagement and business growth.</p>
+      </li>
+      <li class="svc">
+        <svg class="svc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 18.5 9.5 15 18H9L5.5 9.5z" pathLength="1"/><path d="M12 3v7" pathLength="1"/><circle cx="12" cy="11.8" r="1.7" pathLength="1"/><path d="M8 21h8" pathLength="1"/></svg>
+        <h3 class="h3">Graphic Designing</h3>
+        <p>Professional graphic design and creative assets for brands and businesses.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================================================================
+     07 — GLOBAL PROJECTS (interactive dotted map)
+     Markers show markets where projects operate — not office locations.
+     ====================================================================== -->
+<section class="section" id="projects" data-rail="projects" aria-labelledby="map-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 class="h2 display sec-head__title" id="map-title" data-split>Projects That Extend Across Markets.</h2>
+      <p class="lead sec-head__aside" data-reveal>Travel agencies in three countries, international travel, and two successful projects in the United States. Select a market to see its projects.</p>
+    </header>
+
+    <div class="gmap">
+      <div class="gmap__main">
+        <div class="gmap__toolbar">
+          <div class="chips" role="group" aria-label="Filter projects by status">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">All projects</button>
+            <button class="chip" type="button" data-filter="ongoing" aria-pressed="false">Ongoing</button>
+            <button class="chip" type="button" data-filter="successful" aria-pressed="false">Successful</button>
+          </div>
+          <ul class="legend" role="list">
+            <li><span class="status status--ongoing" aria-hidden="true"></span>Ongoing</li>
+            <li><span class="status status--successful" aria-hidden="true"></span>Successful project</li>
+          </ul>
+        </div>
+
+        <div class="gmap__stage" id="gmap-stage">
+          <canvas aria-hidden="true"></canvas>
+          <svg viewBox="0 0 360 138" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <button class="mk mk--left" type="button" data-market="ca" aria-controls="panel-ca" aria-pressed="false"><span class="mk__dot" aria-hidden="true"></span><span class="mk__label">Canada</span></button>
+          <button class="mk" type="button" data-market="us" aria-controls="panel-us" aria-pressed="false"><span class="mk__dot" aria-hidden="true"></span><span class="mk__label">United States</span></button>
+          <button class="mk" type="button" data-market="uk" aria-controls="panel-uk" aria-pressed="true"><span class="mk__dot" aria-hidden="true"></span><span class="mk__label">United Kingdom</span></button>
+          <button class="mk" type="button" data-market="intl" aria-controls="panel-intl" aria-pressed="false"><span class="mk__dot" aria-hidden="true"></span><span class="mk__label">International</span></button>
+        </div>
+        <p class="gmap__note">Markers show the markets where projects operate. They are not office locations.</p>
+      </div>
+
+      <aside class="gmap__panel" aria-label="Projects by market">
+        <div class="tabs" role="tablist" aria-label="Markets">
+          <button class="tab" role="tab" type="button" id="tab-uk" data-market="uk" aria-controls="panel-uk" aria-selected="true">United Kingdom<small>1 project</small></button>
+          <button class="tab" role="tab" type="button" id="tab-us" data-market="us" aria-controls="panel-us" aria-selected="false" tabindex="-1">United States<small>3 projects</small></button>
+          <button class="tab" role="tab" type="button" id="tab-ca" data-market="ca" aria-controls="panel-ca" aria-selected="false" tabindex="-1">Canada<small>1 project</small></button>
+          <button class="tab" role="tab" type="button" id="tab-intl" data-market="intl" aria-controls="panel-intl" aria-selected="false" tabindex="-1">International<small>2 projects</small></button>
+        </div>
+
+        <div class="tabpanel" role="tabpanel" id="panel-uk" aria-labelledby="tab-uk">
+          <h3 class="h3 tabpanel__title">United Kingdom</h3>
+          <p class="tabpanel__count" data-count>1 project</p>
+          <ul class="proj-list" role="list">
+            <li class="proj" data-status="ongoing"><strong>UK travel agency</strong><p>UK-based travel agency operations.</p><span class="tag status status--ongoing">Ongoing</span></li>
+          </ul>
+          <p class="proj-empty" hidden>No projects in this market match the filter.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-us" aria-labelledby="tab-us" hidden>
+          <h3 class="h3 tabpanel__title">United States</h3>
+          <p class="tabpanel__count" data-count>3 projects</p>
+          <ul class="proj-list" role="list">
+            <li class="proj" data-status="ongoing"><strong>USA travel agency</strong><p>USA-based travel agency operations.</p><span class="tag status status--ongoing">Ongoing</span></li>
+            <li class="proj" data-status="successful"><strong>Solar installation project</strong><p>A solar installation business project operating in the United States.</p><span class="tag status status--successful">Successful project</span></li>
+            <li class="proj" data-status="successful"><strong>Auto warranty project</strong><p>An auto warranty business project operating in the United States.</p><span class="tag status status--successful">Successful project</span></li>
+          </ul>
+          <p class="proj-empty" hidden>No projects in this market match the filter.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-ca" aria-labelledby="tab-ca" hidden>
+          <h3 class="h3 tabpanel__title">Canada</h3>
+          <p class="tabpanel__count" data-count>1 project</p>
+          <ul class="proj-list" role="list">
+            <li class="proj" data-status="ongoing"><strong>Canada travel agency</strong><p>Canada-based travel agency operations.</p><span class="tag status status--ongoing">Ongoing</span></li>
+          </ul>
+          <p class="proj-empty" hidden>No projects in this market match the filter.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-intl" aria-labelledby="tab-intl" hidden>
+          <h3 class="h3 tabpanel__title">International</h3>
+          <p class="tabpanel__count" data-count>2 projects</p>
+          <ul class="proj-list" role="list">
+            <li class="proj" data-status="ongoing"><strong>Worldwide holidays &amp; vacations</strong><p>Holiday packages, vacations and travel experiences across international destinations.</p><span class="tag status status--ongoing">Ongoing</span></li>
+            <li class="proj" data-status="ongoing"><strong>Hajj &amp; Umrah travel</strong><p>Travel services for pilgrims journeying to Makkah and Madinah.</p><span class="tag status status--ongoing">Ongoing</span></li>
+          </ul>
+          <p class="proj-empty" hidden>No projects in this market match the filter.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     08 — SUCCESSFUL PROJECTS
+     ====================================================================== -->
+<section class="section sheet" id="success" data-rail="success" aria-labelledby="success-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 class="h2 display sec-head__title" id="success-title" data-split>Experience Across Diverse Business Initiatives.</h2>
+      <p class="lead sec-head__aside" data-reveal>Beyond travel and customer operations, EWG’s successful projects include two business initiatives in the United States.</p>
+    </header>
+
+    <div class="cases">
+      <article class="case">
+        <div class="media media--parallax" data-mask data-parallax data-fallback="USA Solar Installation Project">
+          <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&amp;fit=crop&amp;w=1920&amp;q=70 1920w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 46vw" alt="Aerial view of rows of solar panels across green fields" loading="lazy" decoding="async" width="1600" height="1200">
+          <span class="media__tint" aria-hidden="true"></span>
+        </div>
+        <span class="case__mark"><span aria-hidden="true"><svg><use href="#i-solar"/></svg></span>Solar</span>
+        <div class="case__body">
+          <h3 class="h3">USA Solar Installation Project</h3>
+          <dl>
+            <dt>Category</dt><dd>Solar installation</dd>
+            <dt>Market</dt><dd>United States</dd>
+            <dt>Status</dt><dd><span class="status status--successful" aria-hidden="true"></span>Successful project</dd>
+          </dl>
+          <p>A solar installation business project operating in the United States.</p>
+        </div>
+      </article>
+
+      <article class="case">
+        <div class="media media--parallax" data-mask data-parallax data-fallback="USA Auto Warranty Project">
+          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&amp;fit=crop&amp;w=1920&amp;q=70 1920w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 46vw, 40vw" alt="Sports car parked under soft light in a dark garage" loading="lazy" decoding="async" width="1600" height="1200">
+          <span class="media__tint" aria-hidden="true"></span>
+        </div>
+        <span class="case__mark"><span aria-hidden="true"><svg><use href="#i-shield"/></svg></span>Auto</span>
+        <div class="case__body">
+          <h3 class="h3">USA Auto Warranty Project</h3>
+          <dl>
+            <dt>Category</dt><dd>Auto warranty</dd>
+            <dt>Market</dt><dd>United States</dd>
+            <dt>Status</dt><dd><span class="status status--successful" aria-hidden="true"></span>Successful project</dd>
+          </dl>
+          <p>An auto warranty business project operating in the United States.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     09 — WHY EWG
+     ====================================================================== -->
+<section class="section section--alt" id="why" data-rail="why" aria-labelledby="why-title">
+  <div class="wrap why__grid">
+    <div class="why__aside">
+      <h2 class="h2 display" id="why-title" data-split>Built Around People. Driven by Possibilities.</h2>
+      <div class="orbit" aria-hidden="true">
+        <svg viewBox="-200 -200 400 400">
+          <circle class="o-ring" r="70"/>
+          <circle class="o-ring" r="140"/>
+          <circle class="o-dash" r="185"/>
+          <line class="o-link" x1="0" y1="0" x2="0" y2="-140"/>
+          <g class="o-nodes"></g>
+          <circle r="44" fill="var(--bg-2)" stroke="var(--line)"/>
+          <use class="o-core" href="#ewg-mark" x="-26" y="-26" width="52" height="52"/>
+        </svg>
+      </div>
+    </div>
+
+    <ol class="why__list" role="list">
+      <li class="why__item"><span class="why__num">01</span><h3 class="h3">International Perspective</h3><p>A business mindset shaped around international markets and opportunities.</p></li>
+      <li class="why__item"><span class="why__num">02</span><h3 class="h3">24/7 Availability</h3><p>Support operations designed around ongoing customer and business needs.</p></li>
+      <li class="why__item"><span class="why__num">03</span><h3 class="h3">Specialized Teams</h3><p>Trained agents for different customer engagement and calling requirements.</p></li>
+      <li class="why__item"><span class="why__num">04</span><h3 class="h3">Multi-Industry Experience</h3><p>Business initiatives spanning travel, customer operations, and other sectors.</p></li>
+      <li class="why__item"><span class="why__num">05</span><h3 class="h3">Creative Capabilities</h3><p>Digital marketing and graphic design supporting brand development.</p></li>
+      <li class="why__item"><span class="why__num">06</span><h3 class="h3">Growth-Oriented Approach</h3><p>Services structured around helping businesses strengthen their operations.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================================================================
+     10 — OUR APPROACH
+     ====================================================================== -->
+<section class="section sheet" id="approach" data-rail="approach" aria-labelledby="approach-title">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 class="h2 display sec-head__title" id="approach-title" data-split>From Understanding to Execution.</h2>
+      <p class="lead sec-head__aside" data-reveal>Four stages take an engagement from first understanding to ongoing growth.</p>
+    </header>
+    <div class="steps">
+      <div class="steps__track" aria-hidden="true"><span class="steps__fill"></span></div>
+      <ol class="steps__list" role="list">
+      <li class="step"><span class="step__node" aria-hidden="true"></span><span class="step__num">01</span><h3 class="h3">Discover</h3><p>Understand the business, its objectives, and its audience.</p></li>
+      <li class="step"><span class="step__node" aria-hidden="true"></span><span class="step__num">02</span><h3 class="h3">Strategize</h3><p>Identify the appropriate service approach and operational requirements.</p></li>
+      <li class="step"><span class="step__node" aria-hidden="true"></span><span class="step__num">03</span><h3 class="h3">Execute</h3><p>Coordinate specialized resources and deliver the agreed services.</p></li>
+      <li class="step"><span class="step__node" aria-hidden="true"></span><span class="step__num">04</span><h3 class="h3">Grow</h3><p>Support ongoing improvement and evolving business requirements.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     CAREERS (target of the "Careers" nav link)
+     ====================================================================== -->
+<section class="section" id="careers" data-rail="careers" aria-labelledby="careers-title">
+  <div class="wrap careers__inner">
+    <h2 class="h2 display careers__title" id="careers-title" data-split>Careers at EWG.</h2>
+    <div class="careers__aside">
+      <p class="lead" data-reveal>EWG’s work spans travel, customer operations, digital marketing and creative services. To be considered for a role, send a note through the contact form and choose Careers.</p>
+      <a class="btn btn--ghost" href="#contact" data-enquire="careers" data-magnetic>
+        <span class="btn__label"><span>Ask about careers</span><span aria-hidden="true">Ask about careers</span></span>
+        <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     11 — CALL TO ACTION
+     ====================================================================== -->
+<section class="section cta" id="cta" aria-labelledby="cta-title">
+  <div class="cta__bg" aria-hidden="true">
+    <div class="media" data-fallback="">
+      <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1200&amp;q=72" srcset="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=640&amp;q=70 640w, https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1000&amp;q=70 1000w, https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1400&amp;q=70 1400w, https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&amp;fit=crop&amp;w=1920&amp;q=70 1920w" sizes="100vw" alt="" loading="lazy" decoding="async" width="1600" height="1200">
+      <span class="media__tint"></span>
+    </div>
+  </div>
+  <div class="cta__orbits" aria-hidden="true">
+    <svg viewBox="-600 -300 1200 600">
+      <g class="sway">
+        <ellipse class="o-base" rx="570" ry="165" transform="rotate(-9)"/>
+        <ellipse class="o-run" rx="570" ry="165" transform="rotate(-9)" pathLength="1"/>
+        <ellipse class="o-base" rx="500" ry="235" transform="rotate(13)"/>
+        <ellipse class="o-run o-run--2" rx="500" ry="235" transform="rotate(13)" pathLength="1"/>
+        <ellipse class="o-base" rx="420" ry="120" transform="rotate(2)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="wrap cta__inner">
+    <h2 class="display cta__title" id="cta-title" data-split>Let’s Build What’s Next.</h2>
+    <p class="lead" data-reveal>Whether you’re exploring a business partnership, looking for specialized support, or discussing a new opportunity, EWG is ready to start the conversation.</p>
+    <div class="cta__btns" data-reveal>
+      <a class="btn btn--primary" href="#contact" data-magnetic>
+        <span class="btn__label"><span>Start a Conversation</span><span aria-hidden="true">Start a Conversation</span></span>
+        <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="btn btn--ghost btn--plain" href="#services" data-magnetic>
+        <span class="btn__label"><span>Explore Our Services</span><span aria-hidden="true">Explore Our Services</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================================================================
+     12 — CONTACT
+     ====================================================================== -->
+<section class="section sheet" id="contact" data-rail="contact" aria-labelledby="contact-title">
+  <div class="wrap contact__grid">
+    <div class="contact__intro">
+      <h2 class="h2 display" id="contact-title" data-split>Have a Business Opportunity in Mind?</h2>
+      <p class="lead" data-reveal>Tell us about your business, the service you’re interested in, and where you’re based.</p>
+      <ul class="contact__facts" role="list">
+        <li><span>Website</span><a href="https://theexecutiveworldgroup.com">theexecutiveworldgroup.com</a></li>
+        <li><span>Markets</span>United Kingdom, United States, Canada and international travel</li>
+        <li><span>Areas</span>Travel, customer operations, business support and creative services</li>
+      </ul>
+    </div>
+
+    <div class="contact__form">
+      <!-- FORM INTEGRATION
+           Set data-endpoint to a backend URL or form service (e.g. your API route,
+           Formspree, Basin). The script POSTs JSON:
+           { name, email, company, service, country, message }
+           and expects a 2xx response. With no endpoint, nothing is sent and the
+           visitor is told so. -->
+      <form class="form" id="inquiry-form" data-endpoint="" novalidate>
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input class="input" id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="err-name">
+          <p class="field__error" id="err-name" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Business email</label>
+          <input class="input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email" placeholder="name@company.com">
+          <p class="field__error" id="err-email" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="f-company">Company name <span class="opt">(optional)</span></label>
+          <input class="input" id="f-company" name="company" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-country">Country</label>
+          <input class="input" id="f-country" name="country" type="text" autocomplete="country-name" required aria-describedby="err-country">
+          <p class="field__error" id="err-country" aria-live="polite"></p>
+        </div>
+        <div class="field field--full">
+          <label for="f-service">Service interested in</label>
+          <select class="input" id="f-service" name="service" required aria-describedby="err-service">
+            <option value="">Choose a service</option>
+            <optgroup label="Travel">
+              <option value="travel">International travel (UK, USA, Canada)</option>
+              <option value="hajj-umrah">Hajj &amp; Umrah travel</option>
+              <option value="holidays">Holidays &amp; vacations</option>
+            </optgroup>
+            <optgroup label="Business support">
+              <option value="customer-experience">Customer experience &amp; BPO</option>
+              <option value="247-support">24/7 business support</option>
+              <option value="live-chat">Live chat &amp; customer support</option>
+              <option value="calls">Inbound &amp; outbound calls</option>
+            </optgroup>
+            <optgroup label="Creative">
+              <option value="digital-marketing">Digital marketing</option>
+              <option value="graphic-design">Graphic design &amp; creative</option>
+            </optgroup>
+            <optgroup label="Other">
+              <option value="partnership">Business partnership</option>
+              <option value="careers">Careers</option>
+              <option value="other">Something else</option>
+            </optgroup>
+          </select>
+          <p class="field__error" id="err-service" aria-live="polite"></p>
+        </div>
+        <div class="field field--full">
+          <label for="f-message">Message</label>
+          <textarea class="input" id="f-message" name="message" rows="5" required aria-describedby="err-message" placeholder="What would you like to discuss?"></textarea>
+          <p class="field__error" id="err-message" aria-live="polite"></p>
+        </div>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="form__status" role="status" aria-live="polite"></div>
+        <div class="form__foot">
+          <p class="form__note">All fields except company name are required.</p>
+          <button class="btn btn--primary" type="submit">
+            <span class="btn__label"><span>Send Inquiry</span><span aria-hidden="true">Send Inquiry</span></span>
+            <span class="btn__icon" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ======================================================================
+     13 — FOOTER
+     ====================================================================== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="#home" aria-label="The Executive World Group, back to top">
+          <svg class="mark" aria-hidden="true"><use href="#ewg-mark"/></svg>
+          <span class="brand__words" aria-hidden="true"><span>The Executive</span><span>World Group</span></span>
+        </a>
+        <p class="footer__statement"><strong>One Group. Global Possibilities.</strong>The Executive World Group brings together international travel ventures, customer experience operations, business support, and creative services to help businesses and people move forward.</p>
+      </div>
+      <div class="footer__col">
+        <h2>Company</h2>
+        <ul role="list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#approach">Our approach</a></li>
+          <li><a href="#careers">Careers</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Businesses</h2>
+        <ul role="list">
+          <li><a href="#biz-travel">International Travel</a></li>
+          <li><a href="#biz-hajj">Hajj &amp; Umrah</a></li>
+          <li><a href="#biz-holidays">Holidays &amp; Vacations</a></li>
+          <li><a href="#biz-cx">Customer Experience &amp; BPO</a></li>
+          <li><a href="#biz-marketing">Digital Marketing</a></li>
+          <li><a href="#biz-design">Graphic Design &amp; Creative</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Contact</h2>
+        <ul role="list">
+          <li><a href="#contact">Send an inquiry</a></li>
+          <li><a href="#contact" data-enquire="partnership">Partnerships</a></li>
+          <li><a href="https://theexecutiveworldgroup.com">theexecutiveworldgroup.com</a></li>
+          <!-- Add verified social profile links here (LinkedIn, Instagram, etc.) once they exist. -->
+        </ul>
+      </div>
+    </div>
+
+    <p class="footer__giant" aria-hidden="true"><span>E</span><span>W</span><span>G</span></p>
+
+    <div class="footer__bottom">
+      <p style="margin:0">© 2026 The Executive World Group. All rights reserved.</p>
+      <div class="footer__legal">
+        <button class="linkbtn" type="button" data-dialog="dlg-privacy">Privacy Policy</button>
+        <button class="linkbtn" type="button" data-dialog="dlg-terms">Terms &amp; Conditions</button>
+      </div>
+      <a class="to-top" href="#home">Back to top <span aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Legal dialogs: replace the body copy with the published policies. -->
+<dialog class="dialog" id="dlg-privacy" aria-labelledby="dlg-privacy-title">
+  <div class="dialog__body">
+    <h2 class="display" id="dlg-privacy-title">Privacy Policy</h2>
+    <p>The Executive World Group’s privacy policy is being prepared and will be published here.</p>
+    <p>For questions about information you share with EWG, use the contact form.</p>
+    <form method="dialog"><button class="btn btn--ghost btn--plain" type="submit"><span class="btn__label"><span>Close</span><span aria-hidden="true">Close</span></span></button></form>
+  </div>
+</dialog>
+<dialog class="dialog" id="dlg-terms" aria-labelledby="dlg-terms-title">
+  <div class="dialog__body">
+    <h2 class="display" id="dlg-terms-title">Terms &amp; Conditions</h2>
+    <p>The Executive World Group’s terms and conditions are being prepared and will be published here.</p>
+    <p>For questions in the meantime, use the contact form.</p>
+    <form method="dialog"><button class="btn btn--ghost btn--plain" type="submit"><span class="btn__label"><span>Close</span><span aria-hidden="true">Close</span></span></button></form>
+  </div>
+</dialog>
+
+<!-- Libraries (CDN). The page works without them: content stays visible and
+     native scrolling is used if they fail to load. -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+<script>
+/* ==========================================================================
+   THE EXECUTIVE WORLD GROUP — Site script (vanilla JS + optional GSAP/Lenis)
+   0. Utilities          1. Land data (dotted Earth)   2. Themes
+   3. Header & nav       4. Smooth scroll & anchors    5. Hero globe
+   6. Global projects map  7. Motion (GSAP)            8. Why-EWG orbit
+   9. Contact form       10. Dialogs & small bits
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- 0. UTILITIES ------------------------------------------------ */
+  var root = document.documentElement;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+  var mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var REDUCED = mqReduce.matches;
+  var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var HAS_GSAP = typeof window.gsap !== 'undefined';
+  var HAS_ST = HAS_GSAP && typeof window.ScrollTrigger !== 'undefined';
+  var D2R = Math.PI / 180;
+  if (HAS_ST) gsap.registerPlugin(ScrollTrigger);
+  // Without GSAP (or with reduced motion) everything is shown immediately.
+  if (!HAS_GSAP || REDUCED) root.classList.add('is-static');
+
+  function parseColor(str) {
+    str = (str || '').trim();
+    if (str.charAt(0) === '#') {
+      var h = str.slice(1);
+      if (h.length === 3) h = h.replace(/./g, '$&$&');
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+    var m = str.match(/[\d.]+/g);
+    return m ? [+m[0], +m[1], +m[2]] : [255, 255, 255];
+  }
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+  function themeColors() {
+    var cs = getComputedStyle(root);
+    var g = function (n) { return parseColor(cs.getPropertyValue(n)); };
+    return { text: g('--text'), muted: g('--muted'), accent: g('--accent'), accent2: g('--accent-2'), bg: g('--bg'), bg2: g('--bg-2'), bg3: g('--bg-3') };
+  }
+
+  /* ---------- 1. LAND DATA ------------------------------------------------
+     1° land/sea bitmap (lat 84°N → 60°S, lon 180°W → 180°E), generated from
+     Natural Earth 1:50m land polygons. Drives both the hero globe and the map. */
+  var Land = (function () {
+    var b64 = 'AAAAAAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP//8AAb///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///+h//////6fAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA/gD/5////////gAAAAAAAAACwBgAAAAPgAAAAAAAAAAAAAAAAAAAAAAAAAAA///+Af//////+AAAABrvwAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAAAeHznn/w////////4AAAAB3sAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAEcIA5M3AI///////4AAAAAPFAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAAAAABoCGc+r+AH///////wAAAAAAAAAAAAAB4AAAAA/+AAAAAAAAAAAAAAAAAAAAAD/wPz78AAAP/////+AAAAAAAAAAAAD4AAAA////AAAB9oAAAAAAAAAAAAAACAwACAIAAAAD/////+AAAAAAAAAAAAOAAAAH///6AAAAAAAAAAAAAAAAAAAAP+AY8+M/gAAD////+4AAAAAAAAAAAA4AAGH///+O+HQAOAAAAAAAAAAAAAAAfv+4/Q944AAB////+wAAAAAAAAAAABgAHlH///////4AHwAAAAAwAAAAAAAAON/8EY//9AABf///7gAAAAAAAAAAABwAPZ+///////4nv/gAAAAAAAP8gAAAAAP+A8f//8AA3///ogAAAAAABvgAAAAAfv+////////////8AAAAAB///+BfWH/+CuBhf8AA3////AAAAAABf/wAAAA8Pv///////////////H8wAP////////Q8BOzwD+AAf///wAAAAAAF///wMBe/3+/////////////////+AD////////+//f34Y/wA///4AAAAAAAD///+I////P//////////////////4EP///////////5gD/8A///gAAAAAAAf//5+P///8//////////////////jw/////////////qAD+YAf/wAAv8AAAA/8f+D///////////////////////AwAf///////////zwx/gAH/wAAP8AAAB/4/+f//////////////////////4AMAf//////////+DAAbgAH/gAADAAAAN/z/////////////////////////+AAH///////////4AwgGQAD/AAAAAAAA//H///////////////////////n/6AAP///////////wAA/AAAB/AAAAAAAB/+D//////////////////////jP+AAAH/9z////////gAA/wAAAMAAAAAACB//D1////////////////////+A/YAAAA/wAD///////gAA/wQAAAAAAAAAAB9/Ab///////////////////+uDgAAAAAB0AAf//////4AA/94AAAAAAAAAYA5+C///////////////////4AAHAAAAAABcAAP//////4AAf/8AAAAAAAAB8AA+i///////////////////wAAfgAAAAAMAAAC///////wAf/8AAAAAAAAAYAOeH///////////////////AAA/gAAAAAAAAAC///////8Af//AAAAAAAAAcAPQH//////////////////8AAA/AAAAAEAAAAAP///////z///wAAAAAAADuAETv//////////////////+AAA+AAAAAAAAAABP///////x///8AAAAAAAPHAX/////////////////////4AA8AAAAAAAAAAAj///////x///8AAAAAAAPPx//////////////////////6AAwAAAAAAAAAAAD///////////6AAAAAAAAPj//////////////////////6AAwAAAAAAAAAAACf//////////EAAAAAAAAQP//////////////////////zAAAAAAAAAAAAAABv////////+MNAAAAAAAAC///////////////////////zAAAAAAAAAAAAAAAP////////7wPgAAAAAAAf///////////////////////yAAAAAAAAAAAAAAAL/////////gCgAAAAAAAD///////////////////////iAAAAAAAAAAAAAAAP/////////pAAAAAAAAAD/////vP/h//////////////BAAAAAAAAAAAAAAAP/////////+AAAAAAAAAB//v//GP/B/////////////+AAAAAAAAAAAAAAAAP////////8wAAAAAAAAAB//H/+AP+P/////////////8CAAAAAAAAAAAAAAAP////////wAAAAAAAAADj/jx/+AD/H/////////////4HgAAAAAAAAAAAAAAP////////gAAAAAAAAAH/4Fw/8AA/B////////////+ACAAAAAAAAAAAAAAAP////////gAAAAAAAAAH/wAcf8PB/g////////////8AAAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/gMHfB///x///////////v4AMAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/IMCOH///h//////////+ZwAMAAAAAAAAAAAAAAAH///////4AAAAAAAQAAH/AACHP///g//////////8BwAMAAAAAAAAAAAAAAAD///////wAAAAAAAAAAH+AAYCH///g//////////+wYAYAAAAAAAAAAAAAAAD///////wAAAAAAAAAAAgf+AABs//////////////gYD4AAAAAAAAAAAAAAAB///////wAAAAAAAAAAAh/+AAAA//////////////A4PwAAAAAAAAAAAAAAAB///////gAAAAAAAAAAB//8AAAA//////////////Ah2AAAAAAAAAAAAAAAAAP/////+AAAAAAAAAAAD//+AAAB//////////////gjwAAAAAAAAAAAAAAAAAH/////4AAAAAAAAAAAH///4OAB//////////////gBAAAAAAAAAAAAAAAAAAG/////4AAAAAAAAAAAP///8P4D//////////////gCAAAAAAAAAAAAAAAAAACf////4AAAAAAAAAAAP////v////////////////gAAAAAAAAAAAAAAAAAAABv//hAYAAAAAAAAAAAP//////3//H///////////wAAAAAAAAAAAAAAAAAAAAv/+AAYAAAAAAAAAAAf/////////H///////////wAAAAAAAAAAAAAAAAAAAB3/+AAcAAAAAAAAAAB///////8//h///////////gAAAAAAAAAAAAAAAAAAAAZ/+AAMAAAAAAAAAAD///////8//wH//////////AAAAAAAAAAAAAAAAAAAAAJ/+AAEAAAAAAAAAAH///////+f/wB/f////////AAAAAAAAAAAAAAAAAAAAAI/8AAAAAAAAAAAAAH///////+f/4YAf///////8QAAAAAAAAAAAAAAAAAAAACf8AAAAAAAAAAAAAP////////H//+AP///////4gAAAAAAAAAAAAAAAAAAAAAP8AAvAAAAAAAAAAP////////H///AD///////AgAAAAAAAAAAAAAAAAAAAAAH8AQBgAAAAAAAAAf////////n//+ADf/4P//IAAAAAAAAAAAAAAAAAAAAAAAP+A4AYAAAAAAAAAP////////j//+AAf/4H/+IAAAAAAAAAAAAAAAgAAAAAAAH/B4ABwAAAAAAAAP////////h//8AAf/gD/8YAAAAAAAAAAAAAAAAAAAAAAAD/lwAD8AAAAAAAAP////////x//4AAf/AD/8QAAAAAAAAAAAAAAAAAAAAAAAAf/wAAAAAAAAAAAP////////4//gAAf+AB/+AAwAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAP////////4f+AAAf8ADP/AAwAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAf////////8f8AAAPwAAP/gAgAAAAAAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAf////////+fgAAAPwAAP/gAwAAAAAAAAAAAAAAAAAAAAAAAAfAAAAAAAAAAAf/////////eAAAAHwAAN/gAsAAAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAf/////////gBAAAHwAAE/gACAAAAAAAAAAAAAAAAAAAAAAAADABIAAAAAAAAH/////////gIAAADwAAEfgALAAAAAAAAAAAAAAAAAAAAAAAADgPfIAAAAAAAH/////////34AAADwAAIOABAAAAAAAAAAAAAAAAAAAAAAAAAAyPf+AAAAAAAD//////////4AAADoAAIEACBAAAAAAAAAAAAAAAAAAAAAAAAA8///AAAAAAAB//////////wAAABIAAMAAAHAAAAAAAAAAAAAAAAAAAAAAAAAE///gAAAAAAA//////////wAAAAMAAEAAADgAAAAAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAf/7///////gAAAAMAADAAMDAAAAAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAP/B///////gAAAAAABDgAeAAAAAAAAAAAAAAAAAAAAAAAAAAAf///wAAAAAACAAn//////AAAAAAAAxgA+AAAAAAAAAAAAAAAAAAAAAAAAAAAf///4AAAAAAAAAD/////+AAAAAAAAZgB4AAAAAAAAAAAAAAAAAAAAAAAAAAA////4AAAAAAAAAD/////8AAAAAAAAMwH8AIAAAAAAAAAAAAAAAAAAAAAAAAB////8AAAAAAAAAD/////wAAAAAAAAHQf8AIAAAAAAAAAAAAAAAAAAAAAAAAD////4AAAAAAAAAH/////gAAAAAAAAHgf8cIAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAH/////AAAAAAAAADof8ASgAAAAAAAAAAAAAAAAAAAAAAAH////u4AAAAAAAAH/////AAAAAAAAABwP5wQwAAAAAAAAAAAAAAAAAAAAAAAH////94AAAAAAAAD////+AAAAAAAAAB+P5wAD4AAAAAAAAAAAAAAAAAAAAAAH//////4AAAAAAAB////8AAAAAAAAAA8ARQif/AAAAAAAAAAAAAAAAAAAAAAH//////8AAAAAAAA////4AAAAAAAAAAcAAAAD/gAAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAAMABAAI/ywAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAA////4AAAAAAAAAADgAAAIf8BAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAAf///4AAAAAAAAAAB+AABA/4AAAAAAAAAAAAAAAAAAAAAB///////gAAAAAAAf///4AAAAAAAAAAAAfsgAOMAAAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAf///8AAAAAAAAAAAABCAAAGgAAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAP///8AAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAf/////+AAAAAAAAP///8AAAAAAAAAAAAAACgCAEAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAAf///+AQAAAAAAAAAAAAB+CAAAAAAAQAAAAAAAAAAAAAAAP/////4AAAAAAAAf///+AwAAAAAAAAAAAAD8DAAAAAAAAAAAAAAAAAAAAAAAP/////4AAAAAAAA////+AwAAAAAAAAAAAAz8DgAAAAAAAAAAAAAAAAAAAAAAH/////4AAAAAAAA////+DwAAAAAAAAAAAD/8HgAAAAAAAAAAAAAAAAAAAAAAB/////4AAAAAAAA////8PwAAAAAAAAAAAH//XgAABABAAAAAgAAAAAAAAAAAAf////4AAAAAAAA////wPgAAAAAAAAAAAP//3wAAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAA////gPgAAAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgAAAAAAAAAAAf///8AAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APgEAAAAAAAAAD////+AAIAAAAAAAAAAAAAAAAAAAAP////gAAAAAAAAP//+AfAAAAAAAAAAAf////+AAEAAAAAAAAAAAAAAAAAAAAP////AAAAAAAAAP///AfAAAAAAAAAAA//////AAAAAAAAAAAAAAAAAAAAAAAP///4AAAAAAAAAP//+APAAAAAAAAAAA//////gAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAAAAH//+AOAAAAAAAAAAB//////wAAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAH//4AEAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAH//4AAAAAAAAAAAAB//////4AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AAAAAAAAAAAAA//////8AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAD//wAAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAf//8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///wAAAAAAAAAAA//AAAAAAAAAAAAAAP/////4AAAAAAAAAAAAAAAAAAAAAAf//wAAAAAAAAAAA/+AAAAAAAAAAAAAAP/AP//wAAAAAAAAAAAAAAAAAAAAAA//vgAAAAAAAAAAA/4AAAAAAAAAAAAAAP8AG//gAAAAAAAAAAAAAAAAAAAAAA//3AAAAAAAAAAAAQAAAAAAAAAAAAAAAOAAF//gAAAAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//AAABAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAgAAAAAAAAAAAAAAAAAD//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAAQAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABYAAAAcAAAAAAAAAAAAAAAAAB/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAADQAAAAAAAAAAAAAAAAAB/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAHAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAAAOAAAAAAAAAAAAAAAAAAB/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAL+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH8AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
+    var bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var W = 360, TOP = 84, H = 144;
+    return {
+      isLand: function (lat, lon) {
+        var r = Math.floor(TOP - lat);
+        var c = Math.floor((((lon + 180) % 360) + 360) % 360);
+        if (r < 0 || r >= H) return false;
+        var k = r * W + c;
+        return ((bytes[k >> 3] >> (7 - (k & 7))) & 1) === 1;
+      }
+    };
+  })();
+
+  // Market coordinates (approximate country centres; Makkah for the international/pilgrimage marker).
+  var SITES = { uk: [53.5, -1.8], us: [39.5, -98.4], ca: [56.1, -106.3], intl: [21.4, 39.8] };
+
+  /* ---------- 2. THEMES --------------------------------------------------- */
+  var THEMES = {
+    navy:     { name: 'Executive Navy & Champagne', mood: 'Prestige and executive authority', sw: ['#101D32', '#C8A96B', '#F5F3EE'] },
+    emerald:  { name: 'Emerald & Platinum', mood: 'Growth, stability and sustainability', sw: ['#102D29', '#B8C8A6', '#F3F5EF'] },
+    midnight: { name: 'Midnight & Electric Blue', mood: 'Technology and digital transformation', sw: ['#171923', '#5269C9', '#F4F5F8'] }
+  };
+  var STORE_KEY = 'ewg-theme';
+  var store = {
+    get: function () { try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; } },
+    set: function (v) { try { localStorage.setItem(STORE_KEY, v); } catch (e) {} }
+  };
+  function currentTheme() { return THEMES[root.dataset.theme] ? root.dataset.theme : 'navy'; }
+
+  function setFavicon(id) {
+    var c = THEMES[id].sw;
+    var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='" + c[0] + "'/><g fill='none' stroke='" + c[1] + "'><path d='M49.8 15.9A24 24 0 1 0 56 32H47' stroke-width='4.5'/><path d='M22 21V44H42V21M32 44V30' stroke-width='5.5'/></g></svg>";
+    var link = $('link[rel="icon"]');
+    if (link) link.href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+
+  function buildThemeOptions() {
+    $$('[data-theme-options]').forEach(function (group) {
+      group.innerHTML = Object.keys(THEMES).map(function (id) {
+        var t = THEMES[id];
+        return '<button type="button" class="theme-opt" role="radio" aria-checked="false" data-theme-id="' + id + '">' +
+          '<span class="theme-opt__sw" aria-hidden="true">' + t.sw.map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '</span>' +
+          '<span><span class="theme-opt__name">' + t.name + '</span><span class="theme-opt__mood">' + t.mood + '</span></span>' +
+          '<span class="theme-opt__check" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M2.5 6.2 5 8.6l4.5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+          '</button>';
+      }).join('');
+    });
+  }
+
+  function syncThemeUI() {
+    var id = currentTheme();
+    $$('.theme-opt').forEach(function (b) {
+      var on = b.dataset.themeId === id;
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    var meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', THEMES[id].sw[0]);
+    setFavicon(id);
+  }
+
+  function applyTheme(id, origin) {
+    if (!THEMES[id] || id === currentTheme()) { syncThemeUI(); return; }
+    store.set(id);
+    var swap = function () {
+      root.dataset.theme = id;
+      syncThemeUI();
+      document.dispatchEvent(new CustomEvent('ewg:theme', { detail: id }));
+    };
+    if (REDUCED) { swap(); return; }
+    if (document.startViewTransition) {
+      if (origin) {
+        root.style.setProperty('--vt-x', origin.x + 'px');
+        root.style.setProperty('--vt-y', origin.y + 'px');
+      }
+      document.startViewTransition(swap);
+    } else {
+      root.classList.add('theme-anim');
+      swap();
+      setTimeout(function () { root.classList.remove('theme-anim'); }, 700);
+    }
+  }
+
+  function initThemes() {
+    // No saved choice → Executive Navy (the default). A saved choice is restored in <head>.
+    if (!store.get()) root.dataset.theme = 'navy';
+    buildThemeOptions();
+    syncThemeUI();
+
+    var sw = $('.theme-switch'), btn = $('.theme-btn'), panel = $('.theme-panel');
+    function setOpen(open, focusSelected) {
+      sw.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) panel.removeAttribute('inert'); else panel.setAttribute('inert', '');
+      if (open && focusSelected) { var s = $('.theme-opt[aria-checked="true"]', panel); if (s) s.focus(); }
+    }
+    btn.addEventListener('click', function (e) { setOpen(!sw.classList.contains('is-open'), e.detail === 0); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true, true); } });
+    document.addEventListener('click', function (e) { if (!sw.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sw.classList.contains('is-open')) { setOpen(false); btn.focus(); }
+    });
+    window.EWG_closeTheme = function () { setOpen(false); };
+
+    $$('[data-theme-options]').forEach(function (group) {
+      group.addEventListener('click', function (e) {
+        var b = e.target.closest('.theme-opt'); if (!b) return;
+        var r = btn.getBoundingClientRect();
+        var useBtn = r.width > 0 && sw.classList.contains('is-open');
+        var src = useBtn ? r : b.getBoundingClientRect();
+        applyTheme(b.dataset.themeId, { x: src.left + src.width / 2, y: src.top + src.height / 2 });
+      });
+      group.addEventListener('keydown', function (e) {
+        var keys = ['ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowLeft', 'Home', 'End'];
+        if (keys.indexOf(e.key) < 0) return;
+        e.preventDefault();
+        var opts = $$('.theme-opt', group), i = opts.indexOf(document.activeElement);
+        if (e.key === 'Home') i = 0;
+        else if (e.key === 'End') i = opts.length - 1;
+        else i = (i + ((e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1) + opts.length) % opts.length;
+        opts[i].focus();
+        var r = opts[i].getBoundingClientRect();
+        applyTheme(opts[i].dataset.themeId, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      });
+    });
+
+    // Another tab changed the theme → follow it.
+    window.addEventListener('storage', function (e) {
+      if (e.key === STORE_KEY && THEMES[e.newValue]) { root.dataset.theme = e.newValue; syncThemeUI(); document.dispatchEvent(new CustomEvent('ewg:theme')); }
+    });
+  }
+
+  /* ---------- 3. HEADER & NAV --------------------------------------------- */
+  var lenis = null;
+  var setMenu = function () {};
+
+  function initHeader() {
+    var header = $('.site-header'), bar = $('.progress');
+    var ticking = false;
+    function update() {
+      var y = window.scrollY || window.pageYOffset;
+      header.classList.toggle('is-scrolled', y > 40);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+
+
+    // Mobile menu
+    var mbtn = $('.menu-btn'), menu = $('#mobile-menu');
+    var outside = [$('main'), $('.footer'), $('.topbar'), $('.rail-wrap')];
+    setMenu = function (open) {
+      if (!menu) return;
+      menu.classList.toggle('is-open', open);
+      mbtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mbtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      if (open) menu.removeAttribute('inert'); else menu.setAttribute('inert', '');
+      outside.forEach(function (el) { if (el) el.inert = open; });
+      document.body.classList.toggle('menu-open', open);
+      if (lenis) { if (open) lenis.stop(); else lenis.start(); }
+      if (open) setTimeout(function () { var a = menu.querySelector('a'); if (a) a.focus({ preventScroll: true }); }, 350);
+    };
+    if (mbtn) mbtn.addEventListener('click', function () { setMenu(!menu.classList.contains('is-open')); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu && menu.classList.contains('is-open')) { setMenu(false); mbtn.focus(); }
+    });
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', function (e) { if (e.matches) setMenu(false); });
+  }
+
+  /* ---------- 3b. SECTION RAIL ------------------------------------------
+     Desktop: a vertical index on the right. The section that has crossed the
+     reading line is current: its checkbox ticks, earlier ones show as passed,
+     and the dot on the track travels toward the next box as that section is
+     read. The same state marks the mobile menu. Colours come from the theme
+     tokens, so switching themes restyles it with no extra work. */
+  function initRail() {
+    var rail = $('.rail');
+    if (!rail) return;
+    var railLinks = $$('[data-rail-link]', rail).filter(function (a) {
+      return document.querySelector('[data-rail="' + a.dataset.railLink + '"]');
+    });
+    if (!railLinks.length) return;
+    var keys = railLinks.map(function (a) { return a.dataset.railLink; });
+    var sections = keys.map(function (k) { return document.querySelector('[data-rail="' + k + '"]'); });
+    var allLinks = $$('[data-rail-link]');
+    var body = $('.rail__body', rail), glow = $('.rail__glow', rail), track = $('.rail__track', rail);
+    var fill = $('.rail__fill', rail), dot = $('.rail__dot', rail), num = $('[data-rail-current]', rail);
+    var boxes = railLinks.map(function (a) { return $('.cbox', a); });
+    var centers = [], current = -1, ticking = false;
+
+    function placeGlow() {
+      if (current < 0 || !centers.length) return;
+      var r = railLinks[current].getBoundingClientRect();
+      glow.style.height = r.height + 'px';
+      glow.style.transform = 'translateY(' + (r.top - body.getBoundingClientRect().top) + 'px)';
+      glow.style.opacity = '1';
+    }
+    // Checkbox centres, relative to the rail body (the track runs through them)
+    function measure() {
+      if (!rail.getClientRects().length) { centers = []; return; } // rail hidden below desktop
+      var top = body.getBoundingClientRect().top;
+      centers = boxes.map(function (b) { var r = b.getBoundingClientRect(); return r.top - top + r.height / 2; });
+      track.style.top = centers[0] + 'px';
+      track.style.height = Math.max(0, centers[centers.length - 1] - centers[0]) + 'px';
+      placeGlow();
+    }
+    function setActive(i) {
+      if (i === current) return;
+      current = i;
+      allLinks.forEach(function (a) {
+        var k = keys.indexOf(a.dataset.railLink), li = a.parentElement;
+        li.classList.toggle('is-active', k === i);
+        li.classList.toggle('is-passed', k > -1 && k < i);
+        if (k === i) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+      });
+      if (num) num.textContent = (i < 9 ? '0' : '') + (i + 1);
+      placeGlow();
+    }
+    function update() {
+      ticking = false;
+      var y = window.scrollY || window.pageYOffset, vh = window.innerHeight;
+      var line = vh * 0.38, max = Math.max(0, document.documentElement.scrollHeight - vh);
+      // Scroll position at which each section becomes current (capped so the last ones are reachable)
+      var at = sections.map(function (s, i) {
+        return i === 0 ? 0 : Math.min(max, Math.max(0, s.getBoundingClientRect().top + y - line));
+      });
+      var idx = 0, i;
+      for (i = 1; i < at.length; i++) if (y >= at[i] - 1) idx = i;
+      var p = 0;
+      if (idx < at.length - 1 && at[idx + 1] > at[idx]) p = Math.min(1, Math.max(0, (y - at[idx]) / (at[idx + 1] - at[idx])));
+      setActive(idx);
+      if (centers.length) {
+        var c0 = centers[0], span = (centers[centers.length - 1] - c0) || 1;
+        var pos = centers[idx] + (idx < centers.length - 1 ? p * (centers[idx + 1] - centers[idx]) : 0);
+        fill.style.transform = 'scaleY(' + ((pos - c0) / span).toFixed(4) + ')';
+        dot.style.transform = 'translateY(' + (pos - c0).toFixed(1) + 'px)';
+      }
+    }
+    function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    function refresh() { measure(); update(); }
+
+    window.addEventListener('scroll', request, { passive: true });
+    window.addEventListener('resize', function () { measure(); request(); });
+    window.addEventListener('load', refresh);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    if ('ResizeObserver' in window) new ResizeObserver(request).observe(document.body);
+    refresh();
+  }
+
+  /* ---------- 4. SMOOTH SCROLL & ANCHORS ---------------------------------- */
+  function initScroll() {
+    // Lenis smooths wheel scrolling on desktop pointers only; touch, keyboard and
+    // reduced-motion users keep the browser's native scroll.
+    if (window.Lenis && !REDUCED && FINE) {
+      try {
+        lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
+        if (HAS_ST) {
+          lenis.on('scroll', ScrollTrigger.update);
+          gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+          gsap.ticker.lagSmoothing(0);
+        } else {
+          var raf = function (t) { lenis.raf(t); requestAnimationFrame(raf); };
+          requestAnimationFrame(raf);
+        }
+      } catch (e) { lenis = null; }
+    }
+
+    function offset() { var n = $('.nav'); return (n ? n.offsetHeight : 76) + 8; }
+    function goTo(target) {
+      if (lenis) lenis.scrollTo(target, { offset: -offset(), duration: 1.3 });
+      else {
+        var y = target.getBoundingClientRect().top + window.scrollY - offset();
+        window.scrollTo({ top: Math.max(0, y), behavior: REDUCED ? 'auto' : 'smooth' });
+      }
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      var hash = a.getAttribute('href');
+      if (hash.length < 2) return;
+      var target = document.getElementById(hash.slice(1));
+      if (!target) return;
+      e.preventDefault();
+      if (a.dataset.enquire) preselectService(a.dataset.enquire);
+      setMenu(false);
+      if (window.EWG_closeTheme) window.EWG_closeTheme();
+      // Wait for the mobile menu to release scroll before moving.
+      setTimeout(function () { goTo(target); }, document.body.classList.contains('menu-open') ? 60 : 0);
+      if (history.pushState) history.pushState(null, '', hash);
+    });
+  }
+
+  function preselectService(value) {
+    var sel = $('#f-service');
+    if (!sel) return;
+    for (var i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === value) {
+        sel.value = value;
+        sel.setAttribute('aria-invalid', 'false');
+        var err = $('#err-service'); if (err) err.textContent = '';
+        break;
+      }
+    }
+  }
+
+  /* ---------- 5. HERO GLOBE ----------------------------------------------
+     Canvas 2D orthographic globe: real coastlines as dots, faint graticule,
+     great-circle route arcs with travelling highlights, pulsing market nodes
+     and tilted orbital rings. Pauses off-screen; static under reduced motion. */
+  function initGlobe() {
+    var wrap = $('#globe');
+    if (!wrap) return;
+    var canvas = $('canvas', wrap), ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var hero = $('.hero');
+    var small = window.matchMedia('(max-width: 767px)').matches;
+    var STEP = small ? 2.3 : 1.6;
+
+    // Evenly spaced land dots (longitude step widens with latitude)
+    var tmp = [], row = 0;
+    for (var lat = -56; lat <= 82; lat += STEP, row++) {
+      var cl = Math.cos(lat * D2R), sl = Math.sin(lat * D2R);
+      var n = Math.max(1, Math.round(360 * cl / STEP)), off = (row % 2) * 0.5;
+      for (var k = 0; k < n; k++) {
+        var lon = -180 + (k + off) * 360 / n;
+        if (Land.isLand(lat, lon)) tmp.push(sl, cl, Math.sin(lon * D2R), Math.cos(lon * D2R));
+      }
+    }
+    var P = new Float32Array(tmp), N = P.length / 4;
+    var X = new Float32Array(N), Y = new Float32Array(N), Z = new Float32Array(N);
+
+    function unit(la, lo) { return [Math.cos(la * D2R) * Math.cos(lo * D2R), Math.cos(la * D2R) * Math.sin(lo * D2R), Math.sin(la * D2R)]; }
+    // Route arcs between markets, pre-sampled along the great circle with altitude
+    var ARCS = [['uk', 'us'], ['uk', 'ca'], ['ca', 'us'], ['uk', 'intl'], ['us', 'intl']].map(function (pair, i) {
+      var A = unit(SITES[pair[0]][0], SITES[pair[0]][1]), B = unit(SITES[pair[1]][0], SITES[pair[1]][1]);
+      var dot = Math.max(-1, Math.min(1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2]));
+      var om = Math.acos(dot), so = Math.sin(om), S = 56, pts = new Float32Array((S + 1) * 5), lift = 0.06 + om * 0.13;
+      for (var s = 0; s <= S; s++) {
+        var t = s / S, k1 = Math.sin((1 - t) * om) / so, k2 = Math.sin(t * om) / so;
+        var x = k1 * A[0] + k2 * B[0], y = k1 * A[1] + k2 * B[1], z = k1 * A[2] + k2 * B[2];
+        var c = Math.sqrt(x * x + y * y) || 1e-6;
+        pts.set([z, c, y / c, x / c, 1 + lift * Math.sin(Math.PI * t)], s * 5);
+      }
+      return { pts: pts, S: S, phase: i * 0.27, speed: 0.11 + (i % 3) * 0.03 };
+    });
+    var ORBITS = [
+      { r: 1.3, tilt: 17, rot: 13, speed: 0.07, node: true },
+      { r: 1.17, tilt: 24, rot: -20, speed: -0.045, node: false }
+    ];
+    var labels = {};
+    $$('.globe__label', wrap).forEach(function (el) { labels[el.dataset.label] = el; });
+    var LABEL_OFF = { uk: [14, -30], us: [-34, 12], ca: [-64, -34], global: [12, 6] };
+    var LABEL_ALPHA = 0.55; // labels are background detail behind the hero copy
+
+    var W = 0, H = 0, dpr = 1, R = 0, cx = 0, cy = 0, colors = themeColors();
+    var v = { sL: 0, cL: 1, sP: 0, cP: 1 };
+    var dragLon = 0, vel = 0, dragging = false, lastX = 0, parX = 0, parY = 0, tParX = 0, tParY = 0;
+    var out = { x: 0, y: 0, z: 0 };
+
+    function project(sphi, cphi, slam, clam, h) {
+      var sd = slam * v.cL - clam * v.sL, cd = clam * v.cL + slam * v.sL;
+      out.x = cx + R * h * cphi * sd;
+      out.y = cy - R * h * (v.cP * sphi - v.sP * cphi * cd);
+      out.z = v.sP * sphi + v.cP * cphi * cd;
+      return out;
+    }
+    function resize() {
+      var r = wrap.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, small ? 1.5 : 1.75); // large background canvas
+      W = Math.max(1, Math.round(r.width * dpr)); H = Math.max(1, Math.round(r.height * dpr));
+      canvas.width = W; canvas.height = H; cx = W / 2; cy = H / 2; R = Math.min(W, H) * 0.36;
+    }
+
+    function ringPoint(o, th) {
+      var a = o.tilt * D2R, ro = o.rot * D2R;
+      var x = Math.cos(th), y = Math.sin(th) * Math.sin(a), z = Math.sin(th) * Math.cos(a);
+      var xr = x * Math.cos(ro) - y * Math.sin(ro), yr = x * Math.sin(ro) + y * Math.cos(ro);
+      return { x: cx + R * o.r * xr, y: cy - R * o.r * yr, z: z };
+    }
+    function drawOrbits(t, front) {
+      ctx.lineWidth = 1 * dpr;
+      ORBITS.forEach(function (o, oi) {
+        ctx.strokeStyle = rgba(colors.accent, front ? 0.45 : 0.18);
+        ctx.beginPath();
+        var pen = false;
+        for (var s = 0; s <= 120; s++) {
+          var p = ringPoint(o, s / 120 * Math.PI * 2);
+          var vis = front ? p.z >= 0 : p.z < 0;
+          if (vis) { if (pen) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); pen = true; } else pen = false;
+        }
+        ctx.stroke();
+        if (o.node) {
+          var th = t * o.speed * Math.PI * 2 + oi;
+          var q = ringPoint(o, th);
+          if ((q.z >= 0) === front) {
+            ctx.fillStyle = rgba(colors.accent2, front ? 1 : 0.4);
+            ctx.beginPath(); ctx.arc(q.x, q.y, 3.2 * dpr, 0, Math.PI * 2); ctx.fill();
+          }
+          if (front && labels.global) {
+            var behind = q.z < 0 && Math.hypot(q.x - cx, q.y - cy) < R;
+            labels.global.style.opacity = behind ? '0' : String(LABEL_ALPHA);
+            labels.global.style.transform = 'translate3d(' + (q.x / dpr + LABEL_OFF.global[0]) + 'px,' + (q.y / dpr + LABEL_OFF.global[1]) + 'px,0)';
+          }
+        }
+      });
+    }
+    function drawArcs(t, front) {
+      ctx.lineWidth = 1.1 * dpr; ctx.lineCap = 'round';
+      ARCS.forEach(function (a) {
+        var pts = a.pts, S = a.S, prev = null, s, p;
+        // base line
+        ctx.strokeStyle = rgba(colors.accent, front ? 0.32 : 0.14);
+        ctx.beginPath();
+        for (s = 0; s <= S; s++) {
+          p = project(pts[s * 5], pts[s * 5 + 1], pts[s * 5 + 2], pts[s * 5 + 3], pts[s * 5 + 4]);
+          var vis = front ? p.z >= 0 : p.z < 0;
+          if (vis && prev) ctx.lineTo(p.x, p.y); else if (vis) ctx.moveTo(p.x, p.y);
+          prev = vis ? 1 : null;
+        }
+        ctx.stroke();
+        // travelling highlight
+        var head = (t * a.speed + a.phase) % 1.4, tail = 0.2;
+        if (head > 1 + tail) return;
+        var x0, y0, z0;
+        for (s = 0; s <= S; s++) {
+          p = project(pts[s * 5], pts[s * 5 + 1], pts[s * 5 + 2], pts[s * 5 + 3], pts[s * 5 + 4]);
+          var px = p.x, py = p.y, pz = p.z;
+          if (s > 0) {
+            var d = head - s / S;
+            if (d >= 0 && d < tail && ((pz >= 0) === front)) {
+              ctx.strokeStyle = rgba(colors.accent2, (1 - d / tail) * (front ? 0.95 : 0.35));
+              ctx.lineWidth = (1.1 + 1.2 * (1 - d / tail)) * dpr;
+              ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(px, py); ctx.stroke();
+            }
+          }
+          x0 = px; y0 = py; z0 = pz;
+        }
+      });
+    }
+    function graticule() {
+      ctx.strokeStyle = rgba(colors.text, 0.06); ctx.lineWidth = 1 * dpr;
+      var line = function (fn, steps) {
+        ctx.beginPath(); var pen = false;
+        for (var k = 0; k <= steps; k++) {
+          var ll = fn(k / steps), sp = Math.sin(ll[0]), cp = Math.cos(ll[0]);
+          var p = project(sp, cp, Math.sin(ll[1]), Math.cos(ll[1]), 1);
+          if (p.z > 0) { if (pen) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); pen = true; } else pen = false;
+        }
+        ctx.stroke();
+      };
+      for (var m = -180; m < 180; m += 30) line(function (f) { return [(-80 + 160 * f) * D2R, m * D2R]; }, 40);
+      [-60, -30, 0, 30, 60].forEach(function (pl) { line(function (f) { return [pl * D2R, (-180 + 360 * f) * D2R]; }, 90); });
+    }
+
+    function frame(now) {
+      var t = now / 1000;
+      if (!dragging) { dragLon += vel; vel *= 0.94; }
+      parX += (tParX - parX) * 0.05; parY += (tParY - parY) * 0.05;
+      var autoLon = REDUCED ? -48 : -48 + 34 * Math.sin(t * 0.1);
+      var L0 = (autoLon + dragLon + parX * 6) * D2R, P0 = (26 + parY * 4) * D2R;
+      v.sL = Math.sin(L0); v.cL = Math.cos(L0); v.sP = Math.sin(P0); v.cP = Math.cos(P0);
+      var at = REDUCED ? 0.6 : t;
+
+      ctx.clearRect(0, 0, W, H);
+      drawOrbits(at, false);
+      drawArcs(at, false);
+
+      // atmosphere + sphere body
+      var g = ctx.createRadialGradient(cx, cy, R * 0.96, cx, cy, R * 1.14);
+      g.addColorStop(0, rgba(colors.accent, 0.13)); g.addColorStop(1, rgba(colors.accent, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.14, 0, Math.PI * 2); ctx.fill();
+      g = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.45, R * 0.05, cx, cy, R);
+      g.addColorStop(0, rgba(colors.bg3, 1)); g.addColorStop(1, rgba(colors.bg, 1));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = rgba(colors.accent, 0.3); ctx.lineWidth = 1 * dpr; ctx.stroke();
+
+      graticule();
+
+      // project all land dots
+      var i, j;
+      for (i = 0, j = 0; i < N; i++, j += 4) {
+        var sd = P[j + 2] * v.cL - P[j + 3] * v.sL, cd = P[j + 3] * v.cL + P[j + 2] * v.sL;
+        X[i] = cx + R * P[j + 1] * sd;
+        Y[i] = cy - R * (v.cP * P[j] - v.sP * P[j + 1] * cd);
+        Z[i] = v.sP * P[j] + v.cP * P[j + 1] * cd;
+      }
+      var base = R * STEP * D2R * 0.2;
+      // far side, seen faintly through the sphere
+      ctx.fillStyle = rgba(colors.text, 0.05); ctx.beginPath();
+      var sb = base * 0.8;
+      for (i = 0; i < N; i += 2) if (Z[i] < 0) ctx.rect(X[i] - sb, Y[i] - sb, sb * 2, sb * 2);
+      ctx.fill();
+      // near side in depth buckets (brighter + larger towards the viewer)
+      var B = 6;
+      for (var b = 0; b < B; b++) {
+        var z0 = b / B, z1 = b === B - 1 ? 1.01 : (b + 1) / B, zm = (z0 + z1) / 2, rad = base * (0.55 + 0.45 * Math.sqrt(zm));
+        ctx.fillStyle = rgba(colors.accent2, 0.16 + 0.74 * zm);
+        ctx.beginPath();
+        for (i = 0; i < N; i++) {
+          var z = Z[i];
+          if (z >= z0 && z < z1) { ctx.moveTo(X[i] + rad, Y[i]); ctx.arc(X[i], Y[i], rad, 0, 6.2832); }
+        }
+        ctx.fill();
+      }
+
+      drawArcs(at, true);
+
+      // market nodes + labels
+      ['uk', 'us', 'ca', 'intl'].forEach(function (id, n) {
+        var la = SITES[id][0] * D2R, lo = SITES[id][1] * D2R;
+        var p = project(Math.sin(la), Math.cos(la), Math.sin(lo), Math.cos(lo), 1);
+        var px = p.x, py = p.y, pz = p.z;
+        if (pz > 0) {
+          var ph = ((at * 0.55) + n * 0.25) % 1;
+          ctx.strokeStyle = rgba(colors.accent, (1 - ph) * 0.7 * pz); ctx.lineWidth = 1.2 * dpr;
+          ctx.beginPath(); ctx.arc(px, py, (4 + 14 * ph) * dpr, 0, Math.PI * 2); ctx.stroke();
+          ctx.fillStyle = rgba(colors.accent, Math.min(1, pz * 1.6));
+          ctx.beginPath(); ctx.arc(px, py, 3.4 * dpr, 0, Math.PI * 2); ctx.fill();
+        }
+        var el = labels[id];
+        if (el) {
+          var o = LABEL_OFF[id];
+          el.style.opacity = String(LABEL_ALPHA * Math.max(0, Math.min(1, (pz - 0.12) / 0.25)));
+          el.style.transform = 'translate3d(' + (px / dpr + o[0]) + 'px,' + (py / dpr + o[1]) + 'px,0)';
+        }
+      });
+
+      drawOrbits(at, true);
+    }
+
+    // interaction: drag to rotate, gentle pointer parallax
+    canvas.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; vel = 0; canvas.classList.add('is-drag'); try { canvas.setPointerCapture(e.pointerId); } catch (er) {} });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var dl = -(e.clientX - lastX) * 0.28; lastX = e.clientX;
+      dragLon += dl; vel = dl;
+      if (!running) frame(performance.now());
+    });
+    var end = function () { dragging = false; canvas.classList.remove('is-drag'); };
+    canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
+    if (FINE && hero) hero.addEventListener('pointermove', function (e) {
+      var r = hero.getBoundingClientRect();
+      tParX = ((e.clientX - r.left) / r.width - 0.5) * 2; tParY = ((e.clientY - r.top) / r.height - 0.5) * 2;
+    });
+
+    var raf = 0, running = false, visible = true, last = 0;
+    function loop(now) {
+      raf = requestAnimationFrame(loop);
+      if (small && now - last < 32) return; // ~30fps on phones
+      last = now; frame(now);
+    }
+    function start() { if (running || REDUCED) return; running = true; raf = requestAnimationFrame(loop); }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+
+    resize(); frame(performance.now());
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible && !document.hidden) start(); else stop(); }).observe(wrap);
+    } else start();
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (visible) start(); });
+    if ('ResizeObserver' in window) new ResizeObserver(function () { resize(); frame(performance.now()); }).observe(wrap);
+    else window.addEventListener('resize', function () { resize(); frame(performance.now()); });
+    document.addEventListener('ewg:theme', function () { colors = themeColors(); frame(performance.now()); });
+    mqReduce.addEventListener('change', function (e) { REDUCED = e.matches; if (REDUCED) { stop(); frame(performance.now()); } else if (visible) start(); });
+  }
+
+  /* ---------- 6. GLOBAL PROJECTS MAP ------------------------------------- */
+  function initMap() {
+    var stage = $('#gmap-stage');
+    if (!stage) return;
+    var canvas = $('canvas', stage), ctx = canvas.getContext('2d'), svg = $('svg', stage);
+    var TOP = 80, SPAN = 138, NS = 'http://www.w3.org/2000/svg';
+    var active = 'uk', filter = 'all', colors = themeColors();
+    var panelWrap = $('.gmap__panel');
+    var tabs = $$('[role="tab"]', panelWrap), markers = $$('.mk', stage);
+
+    markers.forEach(function (m) {
+      var s = SITES[m.dataset.market];
+      m.style.left = ((s[1] + 180) / 360 * 100) + '%';
+      m.style.top = ((TOP - s[0]) / SPAN * 100) + '%';
+    });
+
+    // Connection arcs (SVG, same 360×138 equirectangular space as the canvas)
+    [['uk', 'us'], ['uk', 'ca'], ['ca', 'us'], ['uk', 'intl'], ['us', 'intl'], ['ca', 'intl']].forEach(function (pr) {
+      var a = SITES[pr[0]], b = SITES[pr[1]];
+      var x1 = a[1] + 180, y1 = TOP - a[0], x2 = b[1] + 180, y2 = TOP - b[0];
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2, d = Math.hypot(x2 - x1, y2 - y1);
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', 'M' + x1 + ' ' + y1 + ' Q' + mx + ' ' + (my - d * 0.32) + ' ' + x2 + ' ' + y2);
+      path.setAttribute('pathLength', '1');
+      path.setAttribute('class', 'arc');
+      path.dataset.a = pr[0]; path.dataset.b = pr[1];
+      svg.appendChild(path);
+    });
+
+    function draw() {
+      var w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      var Wc = canvas.width, Hc = canvas.height;
+      var step = w < 560 ? 2.6 : (w < 900 ? 2 : 1.5);
+      var r = Math.max(0.8, (w / 360) * step * 0.3) * dpr;
+      var c = SITES[active], reach = active === 'intl' ? 30 : 17;
+      var buckets = [[], [], [], []];
+      for (var la = TOP - step / 2; la > -58; la -= step) {
+        var cosl = Math.cos(la * D2R);
+        for (var lo = -180 + step / 2; lo < 180; lo += step) {
+          if (!Land.isLand(la, lo)) continue;
+          var dx = (lo - c[1]) * cosl, dy = la - c[0];
+          var k = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / reach);
+          var bi = k <= 0 ? 0 : (k < 0.34 ? 1 : (k < 0.67 ? 2 : 3));
+          buckets[bi].push((lo + 180) / 360 * Wc, (TOP - la) / SPAN * Hc);
+        }
+      }
+      ctx.clearRect(0, 0, Wc, Hc);
+      var fills = [rgba(colors.text, 0.17), rgba(colors.accent, 0.45), rgba(colors.accent, 0.7), rgba(colors.accent2, 0.95)];
+      buckets.forEach(function (arr, bi) {
+        ctx.fillStyle = fills[bi]; ctx.beginPath();
+        for (var q = 0; q < arr.length; q += 2) { ctx.moveTo(arr[q] + r, arr[q + 1]); ctx.arc(arr[q], arr[q + 1], r, 0, 6.2832); }
+        ctx.fill();
+      });
+    }
+
+    function select(id, focusTab) {
+      active = id;
+      tabs.forEach(function (t) {
+        var on = t.dataset.market === id;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (p) p.hidden = !on;
+        if (on && focusTab) t.focus();
+      });
+      markers.forEach(function (m) { m.setAttribute('aria-pressed', m.dataset.market === id ? 'true' : 'false'); });
+      $$('.arc', svg).forEach(function (p) { p.classList.toggle('is-active', p.dataset.a === id || p.dataset.b === id); });
+      draw();
+    }
+
+    function applyFilter(f) {
+      filter = f;
+      $$('.chip').forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.filter === f ? 'true' : 'false'); });
+      tabs.forEach(function (t) {
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        var items = $$('.proj', panel), shown = 0;
+        items.forEach(function (li) { var ok = f === 'all' || li.dataset.status === f; li.hidden = !ok; if (ok) shown++; });
+        var word = shown === 1 ? 'project' : 'projects';
+        var text = f === 'all' ? shown + ' ' + word : shown + ' ' + f + ' ' + word;
+        $('[data-count]', panel).textContent = text;
+        $('small', t).textContent = text;
+        $('.proj-empty', panel).hidden = shown > 0;
+        var mk = $('.mk[data-market="' + t.dataset.market + '"]', stage);
+        if (mk) mk.classList.toggle('is-dim', shown === 0);
+      });
+    }
+
+    tabs.forEach(function (t) { t.addEventListener('click', function () { select(t.dataset.market); }); });
+    $('[role="tablist"]', panelWrap).addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      var n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === 'Home') n = 0; else if (e.key === 'End') n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); select(tabs[n].dataset.market, true); }
+    });
+    markers.forEach(function (m) { m.addEventListener('click', function () { select(m.dataset.market); }); });
+    $$('.chip').forEach(function (c) { c.addEventListener('click', function () { applyFilter(c.dataset.filter); }); });
+
+    select('uk');
+    // Markers pop in the first time the map is on screen
+    if ('IntersectionObserver' in window) {
+      var mio = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { stage.classList.add('is-in'); mio.disconnect(); } }, { rootMargin: '0px 0px -20% 0px' });
+      mio.observe(stage);
+    } else stage.classList.add('is-in');
+    if ('ResizeObserver' in window) new ResizeObserver(draw).observe(stage); else window.addEventListener('resize', draw);
+    document.addEventListener('ewg:theme', function () { colors = themeColors(); draw(); });
+  }
+
+  /* ---------- 7. MOTION (GSAP + ScrollTrigger) ---------------------------- */
+  function splitWords(el) {
+    if (el.dataset.splitDone) return $$('.wi', el);
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (part) {
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var w = document.createElement('span'), i = document.createElement('span');
+            w.className = 'w'; i.className = 'wi'; i.textContent = part; w.appendChild(i); frag.appendChild(w);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && n.getAttribute('aria-hidden') !== 'true') walk(n);
+      });
+    })(el);
+    el.dataset.splitDone = '1';
+    return $$('.wi', el);
+  }
+
+  function initMotion() {
+    if (!HAS_GSAP || REDUCED) return;
+
+    // Hero entrance — complete in about 1.5s, no preloader.
+    var words = splitWords($('.hero__title'));
+    var tl = gsap.timeline({ defaults: { ease: 'power4.out' }, onStart: function () { root.classList.add('hero-live'); } });
+    tl.set('.hero__title', { opacity: 1 })
+      .from(words, { yPercent: 115, duration: 1.1, stagger: 0.07 }, 0.05)
+      .fromTo('.hero__visual', { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 1.8, ease: 'power3.out' }, 0)
+      .fromTo('[data-hero-fade]', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out' }, 0.3)
+      .from('.rail', { opacity: 0, x: 28, duration: 1.1, ease: 'power3.out', clearProps: 'opacity,transform' }, 0.45)
+      .from('.rail__item', { opacity: 0, x: 14, duration: 0.7, stagger: 0.045, ease: 'power3.out', clearProps: 'opacity,transform' }, 0.6);
+    // Safety net: if anything stalls, show the hero.
+    setTimeout(function () { if (!root.classList.contains('hero-live')) root.classList.add('is-static'); }, 2500);
+
+    if (!HAS_ST) return;
+
+    // Hero: the globe drifts and swells as the banner scrolls away; the copy lifts and fades
+    var heroST = function () { return { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }; };
+    gsap.to('#globe', { yPercent: 12, scale: 1.1, ease: 'none', scrollTrigger: heroST() });
+    gsap.to('.hero__inner', { yPercent: -12, opacity: 0.15, ease: 'none', scrollTrigger: heroST() });
+
+    $$('[data-split]').forEach(function (el) {
+      var w = splitWords(el);
+      gsap.from(w, { yPercent: 115, duration: 1.05, ease: 'power4.out', stagger: 0.045, scrollTrigger: { trigger: el, start: 'top 87%', once: true } });
+    });
+    $$('[data-reveal]').forEach(function (el) {
+      gsap.from(el, { opacity: 0, y: 24, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    });
+    // Image mask reveals (clip-path wipe + settle)
+    $$('[data-mask]').forEach(function (el) {
+      var img = $('img', el);
+      var st = { trigger: el, start: 'top 88%', once: true };
+      gsap.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.out', scrollTrigger: st });
+      if (img) gsap.fromTo(img, { scale: 1.22 }, { scale: 1, duration: 2, ease: 'expo.out', scrollTrigger: st });
+    });
+    $$('[data-parallax]').forEach(function (el) {
+      var img = $('img', el); if (!img) return;
+      gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    // Business card copy follows its image
+    $$('.biz').forEach(function (card) {
+      gsap.from(card.querySelectorAll('.biz__head, .biz__desc, .biz__foot'), { opacity: 0, y: 20, duration: 0.9, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: card, start: 'top 80%', once: true } });
+    });
+    ScrollTrigger.batch('.svc', { start: 'top 90%', once: true, onEnter: function (b) { gsap.from(b, { opacity: 0, y: 30, duration: 0.9, stagger: 0.08, ease: 'power3.out' }); } });
+    ScrollTrigger.batch('.why__item', { start: 'top 88%', once: true, onEnter: function (b) { gsap.from(b, { opacity: 0, x: 24, duration: 0.9, stagger: 0.08, ease: 'power3.out' }); } });
+
+
+    // Approach: progress line fills with scroll, nodes light up in sequence
+    var steps = $('.steps');
+    if (steps) {
+      var fill = $('.steps__fill', steps), items = $$('.step', steps);
+      fill.style.setProperty('--p', '0');
+      ScrollTrigger.create({
+        trigger: steps, start: 'top 78%', end: 'bottom 62%', scrub: 0.4,
+        onUpdate: function (self) {
+          fill.style.setProperty('--p', self.progress.toFixed(3));
+          items.forEach(function (it, i) { it.classList.toggle('is-on', self.progress >= (i / (items.length - 1)) * 0.98); });
+        }
+      });
+      gsap.from(items, { opacity: 0, y: 30, duration: 0.9, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: steps, start: 'top 82%', once: true } });
+    }
+
+    // Footer: monogram letters rise
+    gsap.from('.footer__giant span', { yPercent: 70, opacity: 0, duration: 1.4, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.footer__giant', start: 'top 98%', once: true } });
+
+    // Magnetic buttons (desktop pointers)
+    if (FINE) {
+      $$('[data-magnetic]').forEach(function (el) {
+        var xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'power3.out' });
+        var yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'power3.out' });
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          xTo((e.clientX - r.left - r.width / 2) * 0.22); yTo((e.clientY - r.top - r.height / 2) * 0.32);
+        });
+        el.addEventListener('pointerleave', function () { xTo(0); yTo(0); });
+      });
+    }
+
+    var refresh = function () { ScrollTrigger.refresh(); };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    window.addEventListener('load', refresh);
+  }
+
+  // Steps without GSAP: show the completed state
+  function initStaticSteps() {
+    if (HAS_ST && !REDUCED) return;
+    $$('.step').forEach(function (s) { s.classList.add('is-on'); });
+  }
+
+  /* ---------- 8. WHY-EWG ORBIT (active value tracks scroll) -------------- */
+  function initWhy() {
+    var items = $$('.why__item'), group = $('.o-nodes'), link = $('.o-link');
+    if (!items.length || !group) return;
+    var NS = 'http://www.w3.org/2000/svg', nodes = [];
+    var R = 140;
+    items.forEach(function (it, i) {
+      var a = (-90 + i * 60) * D2R;
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'o-node');
+      g.setAttribute('transform', 'translate(' + (Math.cos(a) * R).toFixed(1) + ' ' + (Math.sin(a) * R).toFixed(1) + ')');
+      var c = document.createElementNS(NS, 'circle'); c.setAttribute('r', '15');
+      var t = document.createElementNS(NS, 'text'); t.textContent = '0' + (i + 1);
+      g.appendChild(c); g.appendChild(t); group.appendChild(g); nodes.push({ g: g, a: a });
+    });
+    function setActive(i) {
+      items.forEach(function (it, k) { it.classList.toggle('is-active', k === i); });
+      nodes.forEach(function (n, k) { n.g.classList.toggle('is-active', k === i); });
+      var a = nodes[i].a;
+      link.setAttribute('x1', (Math.cos(a) * 44).toFixed(1)); link.setAttribute('y1', (Math.sin(a) * 44).toFixed(1));
+      link.setAttribute('x2', (Math.cos(a) * (R - 20)).toFixed(1)); link.setAttribute('y2', (Math.sin(a) * (R - 20)).toFixed(1));
+    }
+    setActive(0);
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (en) {
+        en.forEach(function (e) { if (e.isIntersecting) setActive(items.indexOf(e.target)); });
+      }, { rootMargin: '-42% 0px -52% 0px' });
+      items.forEach(function (it) { io.observe(it); });
+    }
+  }
+
+  /* ---------- 9. CONTACT FORM --------------------------------------------- */
+  function initForm() {
+    var form = $('#inquiry-form');
+    if (!form) return;
+    var status = $('.form__status', form), submit = $('button[type="submit"]', form);
+    var rules = {
+      name: function (v) { return v.trim().length >= 2 || 'Enter your full name.'; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || 'Enter an email address like name@company.com.'; },
+      country: function (v) { return v.trim().length >= 2 || 'Enter the country your business is based in.'; },
+      service: function (v) { return !!v || 'Choose the service you’re interested in.'; },
+      message: function (v) { return v.trim().length >= 20 || 'Add a few more details. The message needs at least 20 characters.'; }
+    };
+    function check(field) {
+      var rule = rules[field.name]; if (!rule) return true;
+      var res = rule(field.value), ok = res === true;
+      field.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      var err = document.getElementById('err-' + field.name);
+      if (err) err.textContent = ok ? '' : res;
+      return ok;
+    }
+    var icons = { notice: '#i-info', error: '#i-info', success: '#i-check' };
+    function show(kind, msg) {
+      status.dataset.kind = kind;
+      status.innerHTML = '<svg aria-hidden="true"><use href="' + icons[kind] + '"/></svg><span></span>';
+      status.querySelector('span').textContent = msg;
+      status.classList.add('is-visible');
+    }
+    form.addEventListener('focusout', function (e) {
+      var f = e.target;
+      if (rules[f.name] && (f.value || f.getAttribute('aria-invalid') === 'true')) check(f);
+    });
+    form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') check(e.target); });
+    form.addEventListener('change', function (e) { if (e.target.tagName === 'SELECT') check(e.target); });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var first = null;
+      $$('[name]', form).forEach(function (f) { if (rules[f.name] && !check(f) && !first) first = f; });
+      if (first) {
+        show('error', 'Some fields need attention. Fix the highlighted fields, then send again.');
+        first.focus();
+        return;
+      }
+      if (form.website && form.website.value) return; // spam honeypot
+
+      var data = new FormData(form);
+      var payload = { name: data.get('name'), email: data.get('email'), company: data.get('company'), service: data.get('service'), country: data.get('country'), message: data.get('message') };
+      var endpoint = form.dataset.endpoint;
+
+      if (!endpoint) {
+        show('notice', 'Your inquiry is complete, but this page isn’t connected to an inbox yet, so it hasn’t been sent. Connect a form endpoint before launch.');
+        return;
+      }
+      submit.setAttribute('aria-busy', 'true');
+      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          form.reset();
+          $$('[aria-invalid]', form).forEach(function (f) { f.setAttribute('aria-invalid', 'false'); });
+          show('success', 'Inquiry sent. We’ll reply to the email address you provided.');
+        })
+        .catch(function () { show('error', 'Your inquiry couldn’t be sent. Check your connection and try again.'); })
+        .then(function () { submit.removeAttribute('aria-busy'); });
+    });
+  }
+
+  /* ---------- 10. DIALOGS ------------------------------------------------- */
+  function initDialogs() {
+    $$('[data-dialog]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var d = document.getElementById(b.dataset.dialog);
+        if (d && d.showModal) { d.showModal(); if (lenis) lenis.stop(); }
+      });
+    });
+    $$('dialog').forEach(function (d) {
+      d.addEventListener('close', function () { if (lenis) lenis.start(); });
+      d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    });
+  }
+
+  /* ---------- BOOT -------------------------------------------------------- */
+  function boot() {
+    var steps = [initThemes, initHeader, initRail, initScroll, initGlobe, initMap, initWhy, initForm, initDialogs, initStaticSteps, initMotion];
+    steps.forEach(function (fn) {
+      try { fn(); } catch (err) { if (window.console) console.error('[EWG] ' + (fn.name || 'init') + ' failed:', err); root.classList.add('is-static'); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>
